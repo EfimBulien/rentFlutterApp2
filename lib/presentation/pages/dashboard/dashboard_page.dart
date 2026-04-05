@@ -31,22 +31,25 @@ class _DashboardPageState extends State<DashboardPage> {
   Widget build(BuildContext context) {
     return BlocListener<DashboardBloc, DashboardState>(
       listener: (context, state) {
-        if (state is PropertyAddedToFavoritesState) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: const Text('Объявление добавлено в избранное'),
-              backgroundColor: Colors.green,
-              duration: const Duration(seconds: 2),
-            ),
-          );
-        } else if (state is PropertyRemovedFromFavoritesState) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: const Text('Объявление удалено из избранного'),
-              backgroundColor: Colors.orange,
-              duration: const Duration(seconds: 2),
-            ),
-          );
+        if (state is DashboardPropertiesLoadedState &&
+            state.favoriteActionPropertyId != null) {
+          if (state.addedToFavorites) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: const Text('Объявление добавлено в избранное'),
+                backgroundColor: Colors.green,
+                duration: const Duration(seconds: 2),
+              ),
+            );
+          } else {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: const Text('Объявление удалено из избранного'),
+                backgroundColor: Colors.orange,
+                duration: const Duration(seconds: 2),
+              ),
+            );
+          }
         }
       },
       child: RefreshIndicator(

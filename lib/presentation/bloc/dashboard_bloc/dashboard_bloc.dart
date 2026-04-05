@@ -104,17 +104,15 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
         (_) {
           _favoriteStatus[event.propertyId] = true;
 
-        
-          if (state is DashboardPropertiesLoadedState) {
-            final currentState = state as DashboardPropertiesLoadedState;
-            final newFavoriteStatus = Map<String, bool>.from(_favoriteStatus);
-            emit(
-              DashboardPropertiesLoadedState(
-                currentState.properties,
-                newFavoriteStatus,
-              ),
-            );
-          }
+          final currentState = state as DashboardPropertiesLoadedState;
+          emit(
+            DashboardPropertiesLoadedState(
+              currentState.properties,
+              Map<String, bool>.from(_favoriteStatus),
+              event.propertyId,
+              true,
+            ),
+          );
         },
       );
     } catch (e) {
@@ -145,16 +143,15 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
         (_) {
           _favoriteStatus[event.propertyId] = false;
 
-          if (state is DashboardPropertiesLoadedState) {
-            final currentState = state as DashboardPropertiesLoadedState;
-            final newFavoriteStatus = Map<String, bool>.from(_favoriteStatus);
-            emit(
-              DashboardPropertiesLoadedState(
-                currentState.properties,
-                newFavoriteStatus,
-              ),
-            );
-          }
+          final currentState = state as DashboardPropertiesLoadedState;
+          emit(
+            DashboardPropertiesLoadedState(
+              currentState.properties,
+              Map<String, bool>.from(_favoriteStatus),
+              event.propertyId,
+              false,
+            ),
+          );
         },
       );
     } catch (e) {

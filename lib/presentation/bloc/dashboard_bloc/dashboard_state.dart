@@ -19,14 +19,32 @@ class DashboardLoadingState extends DashboardState {
 class DashboardPropertiesLoadedState extends DashboardState {
   final List<PropertyEntity> properties;
   final Map<String, bool> favoriteStatus;
+  final String? favoriteActionPropertyId; // Для триггера уведомления
+  final bool addedToFavorites; // true = добавлено, false = удалено
 
   const DashboardPropertiesLoadedState(
     this.properties, [
     this.favoriteStatus = const {},
+    this.favoriteActionPropertyId,
+    this.addedToFavorites = false,
   ]);
 
   @override
-  List<Object?> get props => [properties, favoriteStatus];
+  List<Object?> get props => [properties, favoriteStatus, favoriteActionPropertyId, addedToFavorites];
+
+  DashboardPropertiesLoadedState copyWith({
+    List<PropertyEntity>? properties,
+    Map<String, bool>? favoriteStatus,
+    String? favoriteActionPropertyId,
+    bool addedToFavorites = false,
+  }) {
+    return DashboardPropertiesLoadedState(
+      properties ?? this.properties,
+      favoriteStatus ?? this.favoriteStatus,
+      favoriteActionPropertyId,
+      addedToFavorites,
+    );
+  }
 }
 
 class DashboardErrorState extends DashboardState {
@@ -40,22 +58,4 @@ class DashboardErrorState extends DashboardState {
 
 class DashboardEmptyState extends DashboardState {
   const DashboardEmptyState();
-}
-
-class PropertyAddedToFavoritesState extends DashboardState {
-  final String propertyId;
-
-  const PropertyAddedToFavoritesState(this.propertyId);
-
-  @override
-  List<Object?> get props => [propertyId];
-}
-
-class PropertyRemovedFromFavoritesState extends DashboardState {
-  final String propertyId;
-
-  const PropertyRemovedFromFavoritesState(this.propertyId);
-
-  @override
-  List<Object?> get props => [propertyId];
 }

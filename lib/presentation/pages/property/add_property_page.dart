@@ -8,6 +8,8 @@ import 'package:flutter_final_app/presentation/bloc/auth_bloc/auth_state.dart';
 import 'package:flutter_final_app/presentation/bloc/property_bloc/property_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/property_bloc/property_event.dart';
 import 'package:flutter_final_app/presentation/bloc/property_bloc/property_state.dart';
+import 'package:flutter_final_app/presentation/bloc/listings_bloc/listings_bloc.dart';
+import 'package:flutter_final_app/presentation/bloc/listings_bloc/listings_event.dart';
 import 'package:flutter_final_app/presentation/widgets/custom_text_field.dart';
 
 class AddPropertyPage extends StatefulWidget {
@@ -92,6 +94,9 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
                 if (authState is AuthenticatedState) {
                   context.read<PropertyBloc>().add(
                     GetMyPropertiesEvent(userId: authState.user.uid),
+                  );
+                  context.read<ListingsBloc>().add(
+                    const RefreshUserPropertiesEvent(),
                   );
                 }
                 // Возвращаемся на предыдущую страницу

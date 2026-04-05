@@ -273,7 +273,6 @@ class _FavoritePropertyCard extends StatelessWidget {
   }
 }
 
-/// Характеристика объявления (комнаты, площадь, лайки)
 class _PropertyFeature extends StatelessWidget {
   final IconData icon;
   final String label;

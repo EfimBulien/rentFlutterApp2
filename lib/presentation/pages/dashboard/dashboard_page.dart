@@ -1,0 +1,358 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_final_app/presentation/bloc/dashboard_bloc/dashboard_bloc.dart';
+import 'package:flutter_final_app/presentation/bloc/dashboard_bloc/dashboard_event.dart';
+import 'package:flutter_final_app/presentation/bloc/dashboard_bloc/dashboard_state.dart';
+
+class DashboardPage extends StatefulWidget {
+  const DashboardPage({Key? key}) : super(key: key);
+
+  @override
+  State<DashboardPage> createState() => _DashboardPageState();
+}
+
+class _DashboardPageState extends State<DashboardPage> {
+  late TextEditingController _searchController;
+
+  @override
+  void initState() {
+    super.initState();
+    _searchController = TextEditingController();
+    context.read<DashboardBloc>().add(const LoadAllPropertiesEvent());
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocListener<DashboardBloc, DashboardState>(
+      listener: (context, state) {
+        if (state is PropertyAddedToFavoritesState) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: const Text('Объявление добавлено в избранное'),
+              backgroundColor: Colors.green,
+              duration: const Duration(seconds: 2),
+            ),
+          );
+        } else if (state is PropertyRemovedFromFavoritesState) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: const Text('Объявление удалено из избранного'),
+              backgroundColor: Colors.orange,
+              duration: const Duration(seconds: 2),
+            ),
+          );
+        }
+      },
+      child: RefreshIndicator(
+        onRefresh: () async {
+          context.read<DashboardBloc>().add(const RefreshAllPropertiesEvent());
+        },
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'RealEstate',
+                style: Theme.of(context).textTheme.displaySmall,
+              ),
+              const SizedBox(height: 16),
+
+              TextField(
+                controller: _searchController,
+                decoration: InputDecoration(
+                  hintText: 'Поиск объявлений...',
+                  prefixIcon: const Icon(Icons.search),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                onChanged: (_) {
+                  setState(() {});
+                },
+              ),
+              const SizedBox(height: 32),
+
+              BlocBuilder<DashboardBloc, DashboardState>(
+                builder: (context, state) {
+                  if (state is DashboardLoadingState) {
+                    return const Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(32),
+                        child: CircularProgressIndicator(),
+                      ),
+                    );
+                  } else if (state is DashboardPropertiesLoadedState) {
+                    final filtered = state.properties
+                        .where(
+                          (p) =>
+                              p.title.toLowerCase().contains(
+                                _searchController.text.toLowerCase(),
+                              ) ||
+                              p.address.toLowerCase().contains(
+                                _searchController.text.toLowerCase(),
+                              ),
+                        )
+                        .toList();
+
+                    if (filtered.isEmpty) {
+                      return Center(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.apartment_outlined,
+                              size: 80,
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.primary.withValues(alpha: 0.3),
+                            ),
+                            const SizedBox(height: 16),
+                            Text(
+                              'По вашему запросу ничего не найдено',
+                              style: Theme.of(context).textTheme.titleLarge,
+                            ),
+                          ],
+                        ),
+                      );
+                    }
+
+                    return ListView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: filtered.length,
+                      itemBuilder: (context, index) {
+                        final property = filtered[index];
+                        final isFavorite =
+                            state.favoriteStatus[property.id] ?? false;
+
+                        return _PropertyCard(
+                          property: property,
+                          isFavorite: isFavorite,
+                          onFavoriteToggle: () {
+                            if (isFavorite) {
+                              context.read<DashboardBloc>().add(
+                                RemovePropertyFromFavoritesEvent(property.id),
+                              );
+                            } else {
+                              context.read<DashboardBloc>().add(
+                                AddPropertyToFavoritesEvent(property.id),
+                              );
+                            }
+                          },
+                        );
+                      },
+                    );
+                  } else if (state is DashboardEmptyState) {
+                    return Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.apartment_outlined,
+                            size: 80,
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.primary.withValues(alpha: 0.3),
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            'Объявлений не найдено',
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+                        ],
+                      ),
+                    );
+                  } else if (state is DashboardErrorState) {
+                    return Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.error_outline,
+                            size: 80,
+                            color: Theme.of(context).colorScheme.error,
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            state.message,
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+                          const SizedBox(height: 16),
+                          ElevatedButton.icon(
+                            onPressed: () {
+                              context.read<DashboardBloc>().add(
+                                const LoadAllPropertiesEvent(),
+                              );
+                            },
+                            icon: const Icon(Icons.refresh),
+                            label: const Text('Попробовать снова'),
+                          ),
+                        ],
+                      ),
+                    );
+                  }
+                  return const SizedBox();
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PropertyCard extends StatelessWidget {
+  final dynamic property;
+  final bool isFavorite;
+  final VoidCallback onFavoriteToggle;
+
+  const _PropertyCard({
+    required this.property,
+    required this.isFavorite,
+    required this.onFavoriteToggle,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Плейсхолдер - фото добавим позже
+          Container(
+            height: 200,
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Theme.of(
+                context,
+              ).colorScheme.primary.withValues(alpha: 0.1),
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(12),
+                topRight: Radius.circular(12),
+              ),
+            ),
+            child: Icon(
+              Icons.apartment,
+              size: 64,
+              color: Theme.of(
+                context,
+              ).colorScheme.primary.withValues(alpha: 0.5),
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            property.title,
+                            style: Theme.of(context).textTheme.titleLarge,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            property.address,
+                            style: Theme.of(context).textTheme.bodySmall,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
+                    // Кнопка избранного
+                    IconButton(
+                      onPressed: onFavoriteToggle,
+                      icon: Icon(
+                        isFavorite ? Icons.favorite : Icons.favorite_border,
+                      ),
+                      color: isFavorite ? Colors.red : null,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+
+                Text(
+                  property.description,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                const SizedBox(height: 16),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    _PropertyFeature(
+                      icon: Icons.door_sliding,
+                      label: '${property.rooms} комн.',
+                    ),
+                    _PropertyFeature(
+                      icon: Icons.straighten,
+                      label: '${property.area.toStringAsFixed(0)} м²',
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      '${property.price.toStringAsFixed(0)} ₽',
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                    ),
+                    ElevatedButton(
+                      onPressed: () {
+                        // TODO: Переход на страницу деталей объявления
+                      },
+                      child: const Text('Подробнее'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PropertyFeature extends StatelessWidget {
+  final IconData icon;
+  final String label;
+
+  const _PropertyFeature({required this.icon, required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Icon(icon, size: 18, color: Theme.of(context).colorScheme.primary),
+        const SizedBox(width: 4),
+        Text(label, style: Theme.of(context).textTheme.bodySmall),
+      ],
+    );
+  }
+}

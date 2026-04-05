@@ -6,10 +6,8 @@ import 'package:flutter_final_app/presentation/pages/home/home_page.dart';
 import 'package:flutter_final_app/presentation/pages/profile/edit_profile_page.dart';
 import 'package:flutter_final_app/presentation/pages/property/add_property_page.dart';
 
-/// Управление маршрутами приложения
-/// Соответствует Clean Architecture - всё управление навигацией в одном месте
+
 class AppRouter {
-  /// Названия всех маршрутов приложения
   static const String splash = '/';
   static const String login = '/login';
   static const String register = '/register';
@@ -17,8 +15,7 @@ class AppRouter {
   static const String editProfile = '/edit-profile';
   static const String addProperty = '/add-property';
 
-  /// Генерирует маршруты для MaterialApp
-  /// Используется для именованной навигации
+
   static Map<String, WidgetBuilder> getRoutes() {
     return {
       login: (context) => const LoginPage(),
@@ -33,12 +30,10 @@ class AppRouter {
     };
   }
 
-  /// Получает начальный экран в зависимости от состояния
   static Widget getInitialScreen(bool isAuthenticated) {
     return isAuthenticated ? const HomePage() : const LoginPage();
   }
 
-  /// Навигация на экран без истории (очищает весь стек)
   static void navigateAndReplace(
     BuildContext context,
     String route, {
@@ -47,7 +42,6 @@ class AppRouter {
     Navigator.of(context).pushReplacementNamed(route, arguments: arguments);
   }
 
-  /// Навигация на экран с добавлением в историю
   static void navigate(
     BuildContext context,
     String route, {
@@ -56,14 +50,12 @@ class AppRouter {
     Navigator.of(context).pushNamed(route, arguments: arguments);
   }
 
-  /// Возврат на предыдущий экран
   static void goBack(BuildContext context) {
     if (Navigator.of(context).canPop()) {
       Navigator.of(context).pop();
     }
   }
 
-  /// Возврат с результатом
   static void goBackWithResult<T>(BuildContext context, T result) {
     Navigator.of(context).pop(result);
   }

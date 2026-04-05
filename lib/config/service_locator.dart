@@ -15,24 +15,23 @@ import 'package:flutter_final_app/domain/usecases/reset_password_usecase.dart';
 import 'package:flutter_final_app/domain/usecases/send_email_verification_usecase.dart';
 import 'package:flutter_final_app/domain/usecases/update_profile_usecase.dart';
 import 'package:flutter_final_app/domain/usecases/property_usecases.dart';
+import 'package:flutter_final_app/presentation/bloc/dashboard_bloc/dashboard_bloc.dart';
+import 'package:flutter_final_app/presentation/bloc/listings_bloc/listings_bloc.dart';
+import 'package:flutter_final_app/presentation/bloc/favorites_bloc/favorites_bloc.dart';
 
 final getIt = GetIt.instance;
 
 void setupServiceLocator() {
-  // Firebase
   getIt.registerSingleton<FirebaseAuth>(FirebaseAuth.instance);
 
-  // Data Sources
   getIt.registerSingleton<FirebaseAuthDataSource>(
     FirebaseAuthDataSourceImpl(firebaseAuth: getIt<FirebaseAuth>()),
   );
 
-  // Repositories
   getIt.registerSingleton<AuthRepository>(
     AuthRepositoryImpl(dataSource: getIt<FirebaseAuthDataSource>()),
   );
 
-  // Use Cases
   getIt.registerSingleton<RegisterUseCase>(
     RegisterUseCase(repository: getIt<AuthRepository>()),
   );
@@ -61,22 +60,18 @@ void setupServiceLocator() {
     UpdateProfileUseCase(repository: getIt<AuthRepository>()),
   );
 
-  // Property - Firebase
   getIt.registerSingleton<FirebaseFirestore>(FirebaseFirestore.instance);
 
-  // Property - Data Sources
   getIt.registerSingleton<FirestorePropertyDataSource>(
     FirestorePropertyDataSourceImpl(
       firebaseFirestore: getIt<FirebaseFirestore>(),
     ),
   );
 
-  // Property - Repositories
   getIt.registerSingleton<PropertyRepository>(
     PropertyRepositoryImpl(dataSource: getIt<FirestorePropertyDataSource>()),
   );
 
-  // Property - Use Cases
   getIt.registerSingleton<CreatePropertyUseCase>(
     CreatePropertyUseCase(repository: getIt<PropertyRepository>()),
   );
@@ -115,5 +110,28 @@ void setupServiceLocator() {
 
   getIt.registerSingleton<IsFavoriteUseCase>(
     IsFavoriteUseCase(repository: getIt<PropertyRepository>()),
+  );
+
+  getIt.registerSingleton<DashboardBloc>(
+    DashboardBloc(
+      getAllPropertiesUseCase: getIt<GetAllPropertiesUseCase>(),
+      addToFavoritesUseCase: getIt<AddToFavoritesUseCase>(),
+      removeFromFavoritesUseCase: getIt<RemoveFromFavoritesUseCase>(),
+      isFavoriteUseCase: getIt<IsFavoriteUseCase>(),
+    ),
+  );
+
+  getIt.registerSingleton<ListingsBloc>(
+    ListingsBloc(
+      getPropertiesByUserIdUseCase: getIt<GetPropertiesByUserIdUseCase>(),
+      deletePropertyUseCase: getIt<DeletePropertyUseCase>(),
+    ),
+  );
+
+  getIt.registerSingleton<FavoritesBloc>(
+    FavoritesBloc(
+      getFavoritesUseCase: getIt<GetFavoritesUseCase>(),
+      removeFromFavoritesUseCase: getIt<RemoveFromFavoritesUseCase>(),
+    ),
   );
 }

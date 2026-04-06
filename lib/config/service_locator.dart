@@ -3,10 +3,13 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:get_it/get_it.dart';
 import 'package:flutter_final_app/data/datasources/firebase_auth_datasource.dart';
 import 'package:flutter_final_app/data/datasources/firestore_property_datasource.dart';
+import 'package:flutter_final_app/data/datasources/firestore_lease_datasource.dart';
 import 'package:flutter_final_app/data/repositories/auth_repository_impl.dart';
 import 'package:flutter_final_app/data/repositories/property_repository_impl.dart';
+import 'package:flutter_final_app/data/repositories/lease_repository_impl.dart';
 import 'package:flutter_final_app/domain/repositories/auth_repository.dart';
 import 'package:flutter_final_app/domain/repositories/property_repository.dart';
+import 'package:flutter_final_app/domain/repositories/lease_repository.dart';
 import 'package:flutter_final_app/domain/usecases/get_current_user_usecase.dart';
 import 'package:flutter_final_app/domain/usecases/login_usecase.dart';
 import 'package:flutter_final_app/domain/usecases/logout_usecase.dart';
@@ -15,9 +18,11 @@ import 'package:flutter_final_app/domain/usecases/reset_password_usecase.dart';
 import 'package:flutter_final_app/domain/usecases/send_email_verification_usecase.dart';
 import 'package:flutter_final_app/domain/usecases/update_profile_usecase.dart';
 import 'package:flutter_final_app/domain/usecases/property_usecases.dart';
+import 'package:flutter_final_app/domain/usecases/lease_usecases.dart';
 import 'package:flutter_final_app/presentation/bloc/dashboard_bloc/dashboard_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/listings_bloc/listings_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/favorites_bloc/favorites_bloc.dart';
+import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_bloc.dart';
 
 final getIt = GetIt.instance;
 
@@ -132,6 +137,66 @@ void setupServiceLocator() {
     FavoritesBloc(
       getFavoritesUseCase: getIt<GetFavoritesUseCase>(),
       removeFromFavoritesUseCase: getIt<RemoveFromFavoritesUseCase>(),
+    ),
+  );
+
+  // Lease - Data Sources
+  getIt.registerSingleton<FirestoreLeaseDataSource>(
+    FirestoreLeaseDataSourceImpl(firebaseFirestore: getIt<FirebaseFirestore>()),
+  );
+
+  // Lease - Repositories
+  getIt.registerSingleton<LeaseRepository>(
+    LeaseRepositoryImpl(
+      leaseDataSource: getIt<FirestoreLeaseDataSource>(),
+      propertyDataSource: getIt<FirestorePropertyDataSource>(),
+    ),
+  );
+
+  // Lease - Use Cases
+  getIt.registerSingleton<CreateLeaseUseCase>(
+    CreateLeaseUseCase(repository: getIt<LeaseRepository>()),
+  );
+
+  getIt.registerSingleton<GetLeaseByIdUseCase>(
+    GetLeaseByIdUseCase(repository: getIt<LeaseRepository>()),
+  );
+
+  getIt.registerSingleton<GetTenantLeasesUseCase>(
+    GetTenantLeasesUseCase(repository: getIt<LeaseRepository>()),
+  );
+
+  getIt.registerSingleton<GetOwnerLeasesUseCase>(
+    GetOwnerLeasesUseCase(repository: getIt<LeaseRepository>()),
+  );
+
+  getIt.registerSingleton<GetPendingLeasesUseCase>(
+    GetPendingLeasesUseCase(repository: getIt<LeaseRepository>()),
+  );
+
+  getIt.registerSingleton<AcceptLeaseUseCase>(
+    AcceptLeaseUseCase(repository: getIt<LeaseRepository>()),
+  );
+
+  getIt.registerSingleton<RejectLeaseUseCase>(
+    RejectLeaseUseCase(repository: getIt<LeaseRepository>()),
+  );
+
+  getIt.registerSingleton<TerminateLeaseUseCase>(
+    TerminateLeaseUseCase(repository: getIt<LeaseRepository>()),
+  );
+
+  // Lease - BLoCs
+  getIt.registerSingleton<LeaseBloc>(
+    LeaseBloc(
+      createLeaseUseCase: getIt<CreateLeaseUseCase>(),
+      getLeaseByIdUseCase: getIt<GetLeaseByIdUseCase>(),
+      getTenantLeasesUseCase: getIt<GetTenantLeasesUseCase>(),
+      getOwnerLeasesUseCase: getIt<GetOwnerLeasesUseCase>(),
+      getPendingLeasesUseCase: getIt<GetPendingLeasesUseCase>(),
+      acceptLeaseUseCase: getIt<AcceptLeaseUseCase>(),
+      rejectLeaseUseCase: getIt<RejectLeaseUseCase>(),
+      terminateLeaseUseCase: getIt<TerminateLeaseUseCase>(),
     ),
   );
 }

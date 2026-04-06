@@ -244,33 +244,33 @@ class _FavoritePropertyCard extends StatelessWidget {
     );
   }
 
-  void _showRemoveConfirmation(BuildContext context, VoidCallback onRemove) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Удалить из избранного?'),
-        content: const Text(
-          'Это объявление будет удалено из вашего списка избранных.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Отмена'),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Theme.of(context).colorScheme.error,
-            ),
-            onPressed: () {
-              Navigator.pop(context);
-              onRemove();
-            },
-            child: const Text('Удалить'),
-          ),
-        ],
-      ),
-    );
-  }
+  // void _showRemoveConfirmation(BuildContext context, VoidCallback onRemove) {
+  //   showDialog(
+  //     context: context,
+  //     builder: (context) => AlertDialog(
+  //       title: const Text('Удалить из избранного?'),
+  //       content: const Text(
+  //         'Это объявление будет удалено из вашего списка избранных.',
+  //       ),
+  //       actions: [
+  //         TextButton(
+  //           onPressed: () => Navigator.pop(context),
+  //           child: const Text('Отмена'),
+  //         ),
+  //         ElevatedButton(
+  //           style: ElevatedButton.styleFrom(
+  //             backgroundColor: Theme.of(context).colorScheme.error,
+  //           ),
+  //           onPressed: () {
+  //             Navigator.pop(context);
+  //             onRemove();
+  //           },
+  //           child: const Text('Удалить'),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
 }
 
 class _PropertyFeature extends StatelessWidget {

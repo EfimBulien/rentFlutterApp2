@@ -5,6 +5,10 @@ import 'package:flutter_final_app/data/models/property_model.dart';
 abstract class FirestorePropertyDataSource {
   Future<PropertyModel> createProperty(PropertyModel property);
   Future<void> updateProperty(PropertyModel property);
+  Future<void> updatePropertyFields(
+    String propertyId,
+    Map<String, dynamic> fields,
+  );
   Future<void> deleteProperty(String propertyId);
   Future<List<PropertyModel>> getAllProperties();
   Future<List<PropertyModel>> getPropertiesByUserId(String userId);
@@ -59,6 +63,23 @@ class FirestorePropertyDataSourceImpl implements FirestorePropertyDataSource {
           .collection('properties')
           .doc(property.id)
           .update(property.toJson());
+    } on FirebaseException catch (e) {
+      throw ServerException(
+        message: 'Ошибка при обновлении объекта: ${e.message}',
+      );
+    }
+  }
+
+  @override
+  Future<void> updatePropertyFields(
+    String propertyId,
+    Map<String, dynamic> fields,
+  ) async {
+    try {
+      await _firebaseFirestore
+          .collection('properties')
+          .doc(propertyId)
+          .update(fields);
     } on FirebaseException catch (e) {
       throw ServerException(
         message: 'Ошибка при обновлении объекта: ${e.message}',

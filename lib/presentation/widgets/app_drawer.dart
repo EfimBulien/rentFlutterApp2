@@ -6,6 +6,8 @@ import 'package:flutter_final_app/presentation/bloc/auth_bloc/auth_state.dart';
 import 'package:flutter_final_app/presentation/bloc/theme_bloc/theme_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/theme_bloc/theme_event.dart';
 import 'package:flutter_final_app/presentation/bloc/theme_bloc/theme_state.dart';
+import 'package:flutter_final_app/presentation/pages/lease/tenant_leases_page.dart';
+import 'package:flutter_final_app/presentation/pages/lease/owner_leases_page.dart';
 
 class AppDrawer extends StatelessWidget {
   final int currentIndex;
@@ -97,6 +99,36 @@ class AppDrawer extends StatelessWidget {
                 },
               ),
 
+              // Мои аренды (как арендатор)
+              _DrawerTile(
+                icon: Icons.assignment_outlined,
+                title: 'Мои аренды',
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const TenantLeasesPage(),
+                    ),
+                  );
+                },
+              ),
+
+              // Договоры моих объявлений (как владелец)
+              _DrawerTile(
+                icon: Icons.description_outlined,
+                title: 'Договоры объявлений',
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const OwnerLeasesPage(),
+                    ),
+                  );
+                },
+              ),
+
               // Избранное
               _DrawerTile(
                 icon: Icons.favorite_outline,
@@ -108,7 +140,6 @@ class AppDrawer extends StatelessWidget {
                 },
               ),
 
-
               // Профиль
               _DrawerTile(
                 icon: Icons.person_outline,
@@ -119,7 +150,6 @@ class AppDrawer extends StatelessWidget {
                   Navigator.pop(context);
                 },
               ),
-
 
               // Тема
               BlocBuilder<ThemeBloc, ThemeState>(
@@ -137,7 +167,6 @@ class AppDrawer extends StatelessWidget {
                   );
                 },
               ),
-              
 
               // Выход
               _DrawerTile(

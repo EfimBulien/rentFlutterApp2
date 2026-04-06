@@ -87,7 +87,6 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
                 backgroundColor: Colors.green,
               ),
             );
-            // Перезагружаем список свойств перед возвратом
             WidgetsBinding.instance.addPostFrameCallback((_) {
               if (mounted) {
                 final authState = context.read<AuthBloc>().state;
@@ -99,7 +98,6 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
                     const RefreshUserPropertiesEvent(),
                   );
                 }
-                // Возвращаемся на предыдущую страницу
                 Future.delayed(const Duration(milliseconds: 500), () {
                   if (mounted) {
                     AppRouter.goBack(context);
@@ -131,7 +129,6 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Основная информация
                         Text(
                           'Основная информация',
                           style: Theme.of(context).textTheme.titleLarge,

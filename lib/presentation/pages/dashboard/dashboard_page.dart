@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/dashboard_bloc/dashboard_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/dashboard_bloc/dashboard_event.dart';
 import 'package:flutter_final_app/presentation/bloc/dashboard_bloc/dashboard_state.dart';
+import 'package:flutter_final_app/presentation/pages/property/property_detail_page.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({Key? key}) : super(key: key);
@@ -327,7 +328,13 @@ class _PropertyCard extends StatelessWidget {
                     ),
                     ElevatedButton(
                       onPressed: () {
-                        // TODO: Переход на страницу деталей объявления
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                PropertyDetailPage(property: property),
+                          ),
+                        );
                       },
                       child: const Text('Подробнее'),
                     ),

@@ -23,6 +23,7 @@ import 'package:flutter_final_app/presentation/bloc/property_bloc/property_bloc.
 import 'package:flutter_final_app/presentation/bloc/dashboard_bloc/dashboard_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/listings_bloc/listings_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/favorites_bloc/favorites_bloc.dart';
+import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_bloc.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -74,6 +75,8 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (_) => getIt<ListingsBloc>()),
         // Favorites BLoC - для страницы избранного
         BlocProvider(create: (_) => getIt<FavoritesBloc>()),
+        // Lease BLoC - для оформления договоров аренды
+        BlocProvider(create: (_) => getIt<LeaseBloc>()),
       ],
       child: BlocBuilder<ThemeBloc, ThemeState>(
         builder: (context, themeState) {

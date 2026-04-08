@@ -48,7 +48,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
           if (state is AuthLoadingState) {
             _showingSuccessMessage = false;
           } else if (state is AuthenticatedState && !_showingSuccessMessage) {
-            // Profile was successfully updated
             _showingSuccessMessage = true;
             final newName = _nameController.text.trim();
             if (newName == state.user.displayName) {

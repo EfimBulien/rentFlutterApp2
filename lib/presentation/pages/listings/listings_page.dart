@@ -4,6 +4,7 @@ import 'package:flutter_final_app/config/app_router.dart';
 import 'package:flutter_final_app/presentation/bloc/listings_bloc/listings_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/listings_bloc/listings_event.dart';
 import 'package:flutter_final_app/presentation/bloc/listings_bloc/listings_state.dart';
+import 'package:flutter_final_app/presentation/widgets/property_image.dart';
 
 class ListingsPage extends StatefulWidget {
   const ListingsPage({Key? key}) : super(key: key);
@@ -217,21 +218,14 @@ class _UserPropertyCard extends StatelessWidget {
           Container(
             height: 200,
             width: double.infinity,
-            decoration: BoxDecoration(
-              color: Theme.of(
-                context,
-              ).colorScheme.primary.withValues(alpha: 0.1),
+            child: PropertyImage(
+              propertyType: property.propertyType,
+              height: 200,
+              width: double.infinity,
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(12),
                 topRight: Radius.circular(12),
               ),
-            ),
-            child: Icon(
-              Icons.apartment,
-              size: 64,
-              color: Theme.of(
-                context,
-              ).colorScheme.primary.withValues(alpha: 0.5),
             ),
           ),
 

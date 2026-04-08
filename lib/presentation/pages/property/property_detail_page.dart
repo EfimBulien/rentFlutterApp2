@@ -3,13 +3,28 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_final_app/domain/entities/property_entity.dart';
 import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_bloc.dart';
 import 'package:flutter_final_app/presentation/pages/lease/lease_form_page.dart';
+import 'package:flutter_final_app/presentation/widgets/property_image.dart';
 
-/// Страница с подробностями объявления
 class PropertyDetailPage extends StatelessWidget {
   final PropertyEntity property;
 
   const PropertyDetailPage({Key? key, required this.property})
-    : super(key: key);
+      : super(key: key);
+
+  String _getPropertyTypeLabel() {
+    switch (property.propertyType) {
+      case 'apartment':
+        return 'Квартира';
+      case 'house':
+        return 'Дом';
+      case 'villa':
+        return 'Вилла';
+      case 'commercial':
+        return 'Коммерческое';
+      default:
+        return 'Другое';
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -19,32 +34,19 @@ class PropertyDetailPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Фото объявления
-            Container(
+            PropertyImage(
+              propertyType: property.propertyType,
               height: 250,
               width: double.infinity,
-              decoration: BoxDecoration(
-                color: Theme.of(
-                  context,
-                ).colorScheme.primary.withValues(alpha: 0.1),
-              ),
-              child: Icon(
-                Icons.apartment,
-                size: 100,
-                color: Theme.of(
-                  context,
-                ).colorScheme.primary.withValues(alpha: 0.5),
-              ),
+              fit: BoxFit.cover,
             ),
             const SizedBox(height: 24),
 
-            // Основная информация
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Заголовок и цена
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -71,8 +73,6 @@ class PropertyDetailPage extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 12),
-
-                  // Цена
                   Text(
                     '${property.price.toStringAsFixed(0)} ₽/месяц',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
@@ -81,8 +81,6 @@ class PropertyDetailPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 24),
-
-                  // Характеристики
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
@@ -108,7 +106,7 @@ class PropertyDetailPage extends StatelessWidget {
                             ),
                             _PropertyInfoItem(
                               icon: Icons.home,
-                              value: property.propertyType,
+                              value: _getPropertyTypeLabel(),
                               label: 'Тип',
                             ),
                           ],
@@ -117,8 +115,6 @@ class PropertyDetailPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 24),
-
-                  // Описание
                   Text(
                     'Описание',
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -131,8 +127,6 @@ class PropertyDetailPage extends StatelessWidget {
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                   const SizedBox(height: 32),
-
-                  // Кнопка оформления договора
                   if (property.isActive)
                     SizedBox(
                       width: double.infinity,
@@ -181,7 +175,6 @@ class PropertyDetailPage extends StatelessWidget {
     );
   }
 
-  /// Открыть форму оформления договора
   void _openLeaseForm(BuildContext context) {
     Navigator.push(
       context,
@@ -195,7 +188,6 @@ class PropertyDetailPage extends StatelessWidget {
   }
 }
 
-/// Информационный элемент характеристик
 class _PropertyInfoItem extends StatelessWidget {
   final IconData icon;
   final String value;

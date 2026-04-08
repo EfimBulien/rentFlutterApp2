@@ -11,6 +11,7 @@ class LeaseEntity extends Equatable {
   final String tenantId;
   final String ownerId;
   final String? tenantDisplayName; // Имя/email арендатора при создании договора
+  final String? ownerDisplayName; // Имя/email арендодателя при создании договора
   final DateTime startDate;
   final DateTime endDate; // Обязателен! Указывает tenant при создании
   final double totalPrice; // Общая цена за весь период (вместо monthlyPrice)
@@ -25,6 +26,7 @@ class LeaseEntity extends Equatable {
     required this.tenantId,
     required this.ownerId,
     this.tenantDisplayName,
+    this.ownerDisplayName,
     required this.startDate,
     required this.endDate,
     required this.totalPrice,
@@ -41,6 +43,7 @@ class LeaseEntity extends Equatable {
     tenantId,
     ownerId,
     tenantDisplayName,
+    ownerDisplayName,
     startDate,
     endDate,
     totalPrice,

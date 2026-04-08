@@ -134,7 +134,6 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
                           style: Theme.of(context).textTheme.titleLarge,
                         ),
                         const SizedBox(height: 16),
-
                         CustomTextField(
                           controller: _titleController,
                           label: 'Название объекта',
@@ -143,7 +142,6 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
                           prefixIcon: const Icon(Icons.home_outlined),
                         ),
                         const SizedBox(height: 24),
-
                         CustomTextField(
                           controller: _descriptionController,
                           label: 'Описание',
@@ -157,13 +155,12 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
                         CustomTextField(
                           controller: _addressController,
                           label: 'Адрес',
-                          hint: 'Улица, дом, номер квартиры',
+                          hint: 'Введите полный адрес',
                           validator: Validators.validateAddress,
                           prefixIcon: const Icon(Icons.location_on_outlined),
+                          maxLines: 2,
                         ),
                         const SizedBox(height: 24),
-
-                        // Тип недвижимости
                         Text(
                           'Тип недвижимости',
                           style: Theme.of(context).textTheme.bodyMedium,
@@ -202,24 +199,20 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
                           ),
                         ),
                         const SizedBox(height: 32),
-
-                        // Детали
                         Text(
                           'Детали',
                           style: Theme.of(context).textTheme.titleLarge,
                         ),
                         const SizedBox(height: 16),
-
                         CustomTextField(
                           controller: _priceController,
                           label: 'Цена (руб)',
                           hint: '1000000',
                           keyboardType: TextInputType.number,
                           validator: Validators.validatePrice,
-                          prefixIcon: const Icon(Icons.attach_money_outlined),
+                          prefixIcon: const Icon(Icons.currency_ruble_outlined),
                         ),
                         const SizedBox(height: 24),
-
                         CustomTextField(
                           controller: _areaController,
                           label: 'Площадь (м²)',
@@ -229,7 +222,6 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
                           prefixIcon: const Icon(Icons.square_foot_outlined),
                         ),
                         const SizedBox(height: 24),
-
                         Row(
                           children: [
                             Expanded(
@@ -258,8 +250,6 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
                           ],
                         ),
                         const SizedBox(height: 32),
-
-                        // Кнопки действий
                         SizedBox(
                           width: double.infinity,
                           height: 48,
@@ -332,7 +322,6 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
       propertyType: _selectedPropertyType,
       isActive: true,
       createdAt: createdAt,
-      // При создании updatedAt = null, при редактировании updatedAt = now
       updatedAt: isCreating ? null : now,
     );
 

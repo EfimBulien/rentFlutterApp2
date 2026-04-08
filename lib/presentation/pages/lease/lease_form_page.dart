@@ -6,7 +6,6 @@ import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_event.dart';
 import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_state.dart';
 
-/// Страница оформления договора аренды
 class LeaseFormPage extends StatefulWidget {
   final PropertyEntity property;
 
@@ -48,7 +47,6 @@ class _LeaseFormPageState extends State<LeaseFormPage> {
     }
   }
 
-  /// Вычисляет дату окончания на основе стартовой даты и количества месяцев
   DateTime _getEndDate() {
     return DateTime(
       _selectedStartDate.year,
@@ -57,7 +55,6 @@ class _LeaseFormPageState extends State<LeaseFormPage> {
     );
   }
 
-  /// Вычисляет общую стоимость
   double _getTotalPrice() {
     return widget.property.price * _selectedMonths;
   }

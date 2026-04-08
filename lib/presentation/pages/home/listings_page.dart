@@ -209,7 +209,7 @@ class _ListingsPageState extends State<ListingsPage> {
                                         const SizedBox(width: 8),
                                         Expanded(
                                           child: _PropertyInfoChip(
-                                            icon: Icons.money_outlined,
+                                            icon: Icons.currency_ruble_outlined,
                                             label: '${property.price ~/ 1000} тысяч ₽',
                                           ),
                                         ),

@@ -18,3 +18,7 @@ class CacheFailure extends Failure {
 class ValidationFailure extends Failure {
   ValidationFailure({required super.message});
 }
+
+class UnknownFailure extends Failure {
+  UnknownFailure({required super.message});
+}

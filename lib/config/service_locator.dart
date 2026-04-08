@@ -7,9 +7,12 @@ import 'package:flutter_final_app/data/datasources/firestore_lease_datasource.da
 import 'package:flutter_final_app/data/repositories/auth_repository_impl.dart';
 import 'package:flutter_final_app/data/repositories/property_repository_impl.dart';
 import 'package:flutter_final_app/data/repositories/lease_repository_impl.dart';
+import 'package:flutter_final_app/data/repositories/lease_pdf_repository_impl.dart';
+import 'package:flutter_final_app/data/services/lease_pdf_generator.dart';
 import 'package:flutter_final_app/domain/repositories/auth_repository.dart';
 import 'package:flutter_final_app/domain/repositories/property_repository.dart';
 import 'package:flutter_final_app/domain/repositories/lease_repository.dart';
+import 'package:flutter_final_app/domain/repositories/lease_pdf_repository.dart';
 import 'package:flutter_final_app/domain/usecases/get_current_user_usecase.dart';
 import 'package:flutter_final_app/domain/usecases/login_usecase.dart';
 import 'package:flutter_final_app/domain/usecases/logout_usecase.dart';
@@ -19,10 +22,12 @@ import 'package:flutter_final_app/domain/usecases/send_email_verification_usecas
 import 'package:flutter_final_app/domain/usecases/update_profile_usecase.dart';
 import 'package:flutter_final_app/domain/usecases/property_usecases.dart';
 import 'package:flutter_final_app/domain/usecases/lease_usecases.dart';
+import 'package:flutter_final_app/domain/usecases/generate_lease_pdf_usecase.dart';
 import 'package:flutter_final_app/presentation/bloc/dashboard_bloc/dashboard_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/listings_bloc/listings_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/favorites_bloc/favorites_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_bloc.dart';
+import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_pdf_bloc.dart';
 
 final getIt = GetIt.instance;
 
@@ -198,5 +203,20 @@ void setupServiceLocator() {
       rejectLeaseUseCase: getIt<RejectLeaseUseCase>(),
       terminateLeaseUseCase: getIt<TerminateLeaseUseCase>(),
     ),
+  );
+
+  // Lease PDF - Service & Repository & UseCase (сначала зависимости)
+  getIt.registerSingleton<LeasePdfGenerator>(LeasePdfGenerator());
+
+  getIt.registerSingleton<LeasePdfRepository>(
+    LeasePdfRepositoryImpl(getIt<LeasePdfGenerator>()),
+  );
+
+  getIt.registerSingleton<GenerateLeasePdfUseCase>(
+    GenerateLeasePdfUseCase(getIt<LeasePdfRepository>()),
+  );
+
+  getIt.registerFactory<LeasePdfBloc>(
+    () => LeasePdfBloc(generateLeasePdfUseCase: getIt<GenerateLeasePdfUseCase>()),
   );
 }

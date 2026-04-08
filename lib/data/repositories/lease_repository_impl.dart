@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_final_app/core/errors/exceptions.dart';
 import 'package:flutter_final_app/core/errors/failures.dart';
@@ -30,9 +31,34 @@ class LeaseRepositoryImpl implements LeaseRepository {
     try {
       final now = DateTime.now();
 
-      // Получаем displayName текущего пользователя (должен быть tenantId)
+      // Получаем displayName арендатора (текущий пользователь)
       final user = FirebaseAuth.instance.currentUser;
       final tenantDisplayName = user?.displayName ?? user?.email ?? 'Арендатор';
+
+      // Если tenantId == ownerId (пользователь арендует у себя), используем то же имя
+      // Иначе загружаем displayName арендодателя из Firestore
+      String ownerDisplayName;
+      if (tenantId == ownerId) {
+        ownerDisplayName = tenantDisplayName;
+      } else {
+        try {
+          final ownerDoc = await FirebaseFirestore.instance
+              .collection('users')
+              .doc(ownerId)
+              .get();
+          if (ownerDoc.exists && ownerDoc.data() != null) {
+            final data = ownerDoc.data()!;
+            ownerDisplayName = (data['displayName'] as String?) ??
+                               (data['email'] as String?) ??
+                               'Арендодатель';
+          } else {
+            // Если документа нет, попробуем получить из Firebase Auth
+            ownerDisplayName = 'Арендодатель';
+          }
+        } catch (e) {
+          ownerDisplayName = 'Арендодатель';
+        }
+      }
 
       // Договор создается с статусом "pending" (ожидание подтверждения)
       final lease = LeaseModel(
@@ -41,6 +67,7 @@ class LeaseRepositoryImpl implements LeaseRepository {
         tenantId: tenantId,
         ownerId: ownerId,
         tenantDisplayName: tenantDisplayName,
+        ownerDisplayName: ownerDisplayName,
         startDate: startDate,
         endDate: endDate,
         totalPrice: totalPrice,

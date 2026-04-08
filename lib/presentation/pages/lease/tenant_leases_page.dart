@@ -5,6 +5,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_event.dart';
 import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_state.dart';
+import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_pdf_bloc.dart';
+import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_pdf_event.dart';
+import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_pdf_state.dart';
 
 /// Страница договоров пользователя (как арендатор)
 class TenantLeasesPage extends StatefulWidget {
@@ -271,6 +274,42 @@ class _TenantLeasesPageState extends State<TenantLeasesPage> {
                                 style: Theme.of(context).textTheme.bodySmall
                                     ?.copyWith(color: Colors.grey),
                               ),
+                            const SizedBox(height: 16),
+                            BlocConsumer<LeasePdfBloc, LeasePdfState>(
+                              listener: (context, pdfState) {
+                                if (pdfState is LeasePdfGenerated) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text('PDF договор создан'),
+                                      backgroundColor: Colors.green,
+                                    ),
+                                  );
+                                } else if (pdfState is LeasePdfError) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(pdfState.message),
+                                      backgroundColor: Colors.red,
+                                    ),
+                                  );
+                                }
+                              },
+                              builder: (context, pdfState) {
+                                if (pdfState is LeasePdfLoading) {
+                                  return const Center(
+                                    child: CircularProgressIndicator(),
+                                  );
+                                }
+                                return SizedBox(
+                                  width: double.infinity,
+                                  child: OutlinedButton.icon(
+                                    onPressed: () =>
+                                        _showPdfGenerationDialog(context, lease),
+                                    icon: const Icon(Icons.picture_as_pdf),
+                                    label: const Text('Скачать PDF'),
+                                  ),
+                                );
+                              },
+                            ),
                           ],
                         ),
                       ),
@@ -363,6 +402,35 @@ class _TenantLeasesPageState extends State<TenantLeasesPage> {
     } catch (e) {
       return 'Объявление';
     }
+  }
+
+  void _showPdfGenerationDialog(BuildContext context, dynamic lease) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Скачать PDF договор'),
+        content: const Text(
+          'Все данные (ФИО, объект недвижимости) будут автоматически '
+          'загружены из базы данных.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Отмена'),
+          ),
+          ElevatedButton.icon(
+            onPressed: () {
+              Navigator.pop(context);
+              context.read<LeasePdfBloc>().add(
+                    GenerateLeasePdfEvent(lease: lease),
+                  );
+            },
+            icon: const Icon(Icons.picture_as_pdf),
+            label: const Text('Скачать'),
+          ),
+        ],
+      ),
+    );
   }
 }
 

@@ -28,6 +28,7 @@ import 'package:flutter_final_app/presentation/bloc/listings_bloc/listings_bloc.
 import 'package:flutter_final_app/presentation/bloc/favorites_bloc/favorites_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_pdf_bloc.dart';
+import 'package:flutter_final_app/core/services/notification_service.dart';
 
 final getIt = GetIt.instance;
 
@@ -191,6 +192,9 @@ void setupServiceLocator() {
     TerminateLeaseUseCase(repository: getIt<LeaseRepository>()),
   );
 
+  // Notification Service (регистрация ДО LeaseBloc, т.к. он его использует)
+  getIt.registerSingleton<NotificationService>(NotificationService());
+
   // Lease - BLoCs
   getIt.registerSingleton<LeaseBloc>(
     LeaseBloc(
@@ -202,6 +206,7 @@ void setupServiceLocator() {
       acceptLeaseUseCase: getIt<AcceptLeaseUseCase>(),
       rejectLeaseUseCase: getIt<RejectLeaseUseCase>(),
       terminateLeaseUseCase: getIt<TerminateLeaseUseCase>(),
+      notificationService: getIt<NotificationService>(),
     ),
   );
 

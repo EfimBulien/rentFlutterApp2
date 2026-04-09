@@ -1,5 +1,7 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_final_app/domain/usecases/lease_usecases.dart';
+import 'package:flutter_final_app/core/services/notification_service.dart';
 import 'lease_event.dart';
 import 'lease_state.dart';
 
@@ -12,6 +14,7 @@ class LeaseBloc extends Bloc<LeaseEvent, LeaseState> {
   final AcceptLeaseUseCase acceptLeaseUseCase;
   final RejectLeaseUseCase rejectLeaseUseCase;
   final TerminateLeaseUseCase terminateLeaseUseCase;
+  final NotificationService notificationService;
 
   LeaseBloc({
     required this.createLeaseUseCase,
@@ -22,6 +25,7 @@ class LeaseBloc extends Bloc<LeaseEvent, LeaseState> {
     required this.acceptLeaseUseCase,
     required this.rejectLeaseUseCase,
     required this.terminateLeaseUseCase,
+    required this.notificationService,
   }) : super(const LeaseInitial()) {
     on<CreateLeaseEvent>(_onCreateLease);
     on<GetLeaseEvent>(_onGetLease);
@@ -55,6 +59,26 @@ class LeaseBloc extends Bloc<LeaseEvent, LeaseState> {
         },
         (lease) async {
           emit(LeaseCreatedState(lease));
+          // Загружаем название недвижимости для уведомления
+          String propertyTitle = 'Объект';
+          try {
+            final propertyDoc = await FirebaseFirestore.instance
+                .collection('properties')
+                .doc(event.propertyId)
+                .get();
+            if (propertyDoc.exists && propertyDoc.data() != null) {
+              propertyTitle = propertyDoc.data()!['title'] as String? ?? 'Объект';
+            }
+          } catch (e) {
+            // Оставляем fallback
+          }
+          
+          // Показываем уведомление арендатору
+          await notificationService.showLeaseCreated(
+            propertyTitle: propertyTitle,
+            startDate: _formatDate(lease.startDate),
+            endDate: _formatDate(lease.endDate),
+          );
         },
       );
     } catch (e) {
@@ -172,6 +196,27 @@ class LeaseBloc extends Bloc<LeaseEvent, LeaseState> {
         },
         (_) async {
           emit(LeaseAcceptedState(event.leaseId));
+          // Загружаем данные договора и недвижимости для уведомления
+          final leaseResult = await getLeaseByIdUseCase(event.leaseId);
+          leaseResult.fold(
+            (_) {},
+            (lease) async {
+              String propertyTitle = 'Объект';
+              try {
+                final propertyDoc = await FirebaseFirestore.instance
+                    .collection('properties')
+                    .doc(lease.propertyId)
+                    .get();
+                if (propertyDoc.exists && propertyDoc.data() != null) {
+                  propertyTitle = propertyDoc.data()!['title'] as String? ?? 'Объект';
+                }
+              } catch (e) {}
+              
+              await notificationService.showLeaseAccepted(
+                propertyTitle: propertyTitle,
+              );
+            },
+          );
         },
       );
     } catch (e) {
@@ -193,6 +238,27 @@ class LeaseBloc extends Bloc<LeaseEvent, LeaseState> {
         },
         (_) async {
           emit(LeaseRejectedState(event.leaseId));
+          // Загружаем данные договора и недвижимости для уведомления
+          final leaseResult = await getLeaseByIdUseCase(event.leaseId);
+          leaseResult.fold(
+            (_) {},
+            (lease) async {
+              String propertyTitle = 'Объект';
+              try {
+                final propertyDoc = await FirebaseFirestore.instance
+                    .collection('properties')
+                    .doc(lease.propertyId)
+                    .get();
+                if (propertyDoc.exists && propertyDoc.data() != null) {
+                  propertyTitle = propertyDoc.data()!['title'] as String? ?? 'Объект';
+                }
+              } catch (e) {}
+              
+              await notificationService.showLeaseRejected(
+                propertyTitle: propertyTitle,
+              );
+            },
+          );
         },
       );
     } catch (e) {
@@ -214,10 +280,35 @@ class LeaseBloc extends Bloc<LeaseEvent, LeaseState> {
         },
         (_) async {
           emit(LeaseTerminatedState(event.leaseId));
+          // Загружаем данные договора и недвижимости для уведомления
+          final leaseResult = await getLeaseByIdUseCase(event.leaseId);
+          leaseResult.fold(
+            (_) {},
+            (lease) async {
+              String propertyTitle = 'Объект';
+              try {
+                final propertyDoc = await FirebaseFirestore.instance
+                    .collection('properties')
+                    .doc(lease.propertyId)
+                    .get();
+                if (propertyDoc.exists && propertyDoc.data() != null) {
+                  propertyTitle = propertyDoc.data()!['title'] as String? ?? 'Объект';
+                }
+              } catch (e) {}
+              
+              await notificationService.showLeaseTerminated(
+                propertyTitle: propertyTitle,
+              );
+            },
+          );
         },
       );
     } catch (e) {
       emit(LeaseErrorState('Ошибка завершения договора: $e'));
     }
+  }
+
+  String _formatDate(DateTime date) {
+    return '${date.day}.${date.month.toString().padLeft(2, '0')}.${date.year}';
   }
 }

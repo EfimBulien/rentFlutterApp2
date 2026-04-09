@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_final_app/domain/usecases/lease_usecases.dart';
-import 'package:flutter_final_app/core/services/notification_service.dart';
+import 'package:flutter_final_app/data/services/notification_service.dart';
 import 'lease_event.dart';
 import 'lease_state.dart';
 

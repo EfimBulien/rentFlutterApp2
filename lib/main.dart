@@ -25,7 +25,7 @@ import 'package:flutter_final_app/presentation/bloc/listings_bloc/listings_bloc.
 import 'package:flutter_final_app/presentation/bloc/favorites_bloc/favorites_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_pdf_bloc.dart';
-import 'package:flutter_final_app/core/services/notification_service.dart';
+import 'package:flutter_final_app/data/services/notification_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

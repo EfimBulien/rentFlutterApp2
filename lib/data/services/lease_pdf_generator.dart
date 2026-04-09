@@ -11,7 +11,6 @@ class LeasePdfGenerator {
   pw.Font? _regularFont;
   pw.Font? _boldFont;
 
-  /// Загрузка шрифтов с поддержкой кириллицы
   Future<void> _loadFonts() async {
     if (_regularFont != null) return;
 
@@ -20,7 +19,6 @@ class LeasePdfGenerator {
     _boldFont = pw.Font.ttf(regularData);
   }
 
-  /// Получение данных объекта недвижимости по ID из Firestore
   Future<Map<String, dynamic>> _getPropertyData(String propertyId) async {
     try {
       final doc = await FirebaseFirestore.instance

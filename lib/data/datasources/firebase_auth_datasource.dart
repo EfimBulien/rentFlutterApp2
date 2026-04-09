@@ -42,12 +42,9 @@ class FirebaseAuthDataSourceImpl implements FirebaseAuthDataSource {
       );
 
       await userCredential.user!.updateDisplayName(displayName);
-      // Перезагружаем данные пользователя, чтобы displayName применился
       await userCredential.user!.reload();
-
       final updatedUser = _firebaseAuth.currentUser;
 
-      // Создаём документ пользователя в Firestore
       await FirebaseFirestore.instance
           .collection('users')
           .doc(userCredential.user!.uid)
@@ -120,7 +117,6 @@ class FirebaseAuthDataSourceImpl implements FirebaseAuthDataSource {
         throw AuthException(message: 'Пользователь не авторизован');
       }
 
-      // Перезагружаем данные, чтобы получить актуальный displayName
       await user.reload();
       final refreshedUser = _firebaseAuth.currentUser;
 
@@ -155,7 +151,6 @@ class FirebaseAuthDataSourceImpl implements FirebaseAuthDataSource {
       await user.updateDisplayName(displayName);
       await user.reload();
 
-      // Обновляем в Firestore
       await FirebaseFirestore.instance
           .collection('users')
           .doc(user.uid)

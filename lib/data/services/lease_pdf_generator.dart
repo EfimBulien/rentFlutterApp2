@@ -20,26 +20,6 @@ class LeasePdfGenerator {
     _boldFont = pw.Font.ttf(regularData);
   }
 
-  /// Получение displayName пользователя по ID из Firestore
-  Future<String> _getUserDisplayName(String userId) async {
-    try {
-      final doc = await FirebaseFirestore.instance
-          .collection('users')
-          .doc(userId)
-          .get();
-      
-      if (doc.exists && doc.data() != null) {
-        final data = doc.data()!;
-        return (data['displayName'] as String?) ?? 
-               (data['email'] as String?) ?? 
-               'Пользователь';
-      }
-      return 'Пользователь';
-    } catch (e) {
-      return 'Пользователь';
-    }
-  }
-
   /// Получение данных объекта недвижимости по ID из Firestore
   Future<Map<String, dynamic>> _getPropertyData(String propertyId) async {
     try {
@@ -83,32 +63,20 @@ class LeasePdfGenerator {
   }) async {
     await _loadFonts();
 
-    // Используем displayName из lease entity, если они реальные
-    // Если там fallback-значения ("Арендатор", "Арендодатель", "Пользователь") — загружаем из Firestore
-    final fallbackValues = {'Арендатор', 'Арендодатель', 'Пользователь', 'Не указано'};
+    // Используем имена из lease entity
+    // tenantDisplayName — всегда есть (сохраняется при создании договора)
+    // ownerDisplayName — берётся из ownerName документа property при создании договора
+    final tenantName = (lease.tenantDisplayName != null && 
+                        lease.tenantDisplayName!.isNotEmpty &&
+                        lease.tenantDisplayName != 'Арендатор')
+        ? lease.tenantDisplayName!
+        : 'Не указано';
 
-    String tenantName;
-    if (lease.tenantDisplayName != null && 
-        lease.tenantDisplayName!.isNotEmpty && 
-        !fallbackValues.contains(lease.tenantDisplayName)) {
-      tenantName = lease.tenantDisplayName!;
-    } else {
-      tenantName = await _getUserDisplayName(lease.tenantId);
-    }
-
-    String ownerName;
-    if (lease.ownerDisplayName != null && 
-        lease.ownerDisplayName!.isNotEmpty && 
-        !fallbackValues.contains(lease.ownerDisplayName)) {
-      ownerName = lease.ownerDisplayName!;
-    } else {
-      // Если tenantId == ownerId, используем имя арендатора
-      if (lease.tenantId == lease.ownerId) {
-        ownerName = tenantName;
-      } else {
-        ownerName = await _getUserDisplayName(lease.ownerId);
-      }
-    }
+    final ownerName = (lease.ownerDisplayName != null && 
+                        lease.ownerDisplayName!.isNotEmpty &&
+                        lease.ownerDisplayName != 'Арендодатель')
+        ? lease.ownerDisplayName!
+        : 'Не указано';
 
     // Загружаем данные объекта недвижимости
     final propertyData = await _getPropertyData(lease.propertyId);

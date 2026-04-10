@@ -220,7 +220,9 @@ class _DrawerTile extends StatelessWidget {
         ),
       ),
       selected: isSelected,
-      selectedTileColor: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+      selectedTileColor: Theme.of(context).colorScheme.primary.withValues(
+          alpha: 0.1
+      ),
       onTap: onTap,
     );
   }

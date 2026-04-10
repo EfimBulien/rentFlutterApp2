@@ -121,7 +121,6 @@ class _LeaseFormPageState extends State<LeaseFormPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Информация об объявлении
                   Card(
                     child: Padding(
                       padding: const EdgeInsets.all(16),
@@ -178,9 +177,8 @@ class _LeaseFormPageState extends State<LeaseFormPage> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 24),
 
-                  // Дата начала договора
+                  const SizedBox(height: 24),
                   Text(
                     'Дата начала договора',
                     style: Theme.of(context).textTheme.titleMedium,
@@ -214,9 +212,8 @@ class _LeaseFormPageState extends State<LeaseFormPage> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 24),
 
-                  // Количество месяцев
+                  const SizedBox(height: 24),
                   Text(
                     'Период аренды',
                     style: Theme.of(context).textTheme.titleMedium,
@@ -293,7 +290,6 @@ class _LeaseFormPageState extends State<LeaseFormPage> {
                   ),
                   const SizedBox(height: 24),
 
-                  // Дата окончания (автоматическая)
                   Text(
                     'Дата окончания',
                     style: Theme.of(context).textTheme.titleMedium,
@@ -320,9 +316,8 @@ class _LeaseFormPageState extends State<LeaseFormPage> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 24),
 
-                  // Расчет стоимости
+                  const SizedBox(height: 24),
                   Card(
                     color: Theme.of(context).colorScheme.primaryContainer,
                     child: Padding(
@@ -380,9 +375,8 @@ class _LeaseFormPageState extends State<LeaseFormPage> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 24),
 
-                  // Примечания
+                  const SizedBox(height: 24),
                   Text(
                     'Условия договора (опционально)',
                     style: Theme.of(context).textTheme.titleMedium,
@@ -400,9 +394,8 @@ class _LeaseFormPageState extends State<LeaseFormPage> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 32),
 
-                  // Кнопка подтверждения
+                  const SizedBox(height: 32),
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton.icon(
@@ -422,13 +415,12 @@ class _LeaseFormPageState extends State<LeaseFormPage> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 16),
 
-                  // Информация о действии
+                  const SizedBox(height: 16),
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: Colors.blue.withOpacity(0.1),
+                      color: Colors.blue.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Row(

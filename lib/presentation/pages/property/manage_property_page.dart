@@ -15,7 +15,7 @@ import 'package:flutter_final_app/presentation/widgets/custom_text_field.dart';
 class AddPropertyPage extends StatefulWidget {
   final PropertyEntity? propertyToEdit;
 
-  const AddPropertyPage({Key? key, this.propertyToEdit}) : super(key: key);
+  const AddPropertyPage({super.key, this.propertyToEdit});
 
   @override
   State<AddPropertyPage> createState() => _AddPropertyPageState();
@@ -167,7 +167,7 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
                         ),
                         const SizedBox(height: 8),
                         DropdownButtonFormField<String>(
-                          value: _selectedPropertyType,
+                          initialValue: _selectedPropertyType,
                           items: const [
                             DropdownMenuItem(
                               value: 'apartment',

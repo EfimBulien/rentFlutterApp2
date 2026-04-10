@@ -3,7 +3,6 @@ import 'package:flutter_final_app/core/errors/failures.dart';
 import 'package:flutter_final_app/domain/entities/lease_entity.dart';
 import 'package:flutter_final_app/domain/repositories/lease_repository.dart';
 
-/// Создать новый договор аренды
 class CreateLeaseUseCase {
   final LeaseRepository repository;
 
@@ -30,7 +29,6 @@ class CreateLeaseUseCase {
   }
 }
 
-/// Получить договор по ID
 class GetLeaseByIdUseCase {
   final LeaseRepository repository;
 
@@ -41,7 +39,6 @@ class GetLeaseByIdUseCase {
   }
 }
 
-/// Получить все договоры аренданта
 class GetTenantLeasesUseCase {
   final LeaseRepository repository;
 
@@ -52,7 +49,6 @@ class GetTenantLeasesUseCase {
   }
 }
 
-/// Получить все договоры владельца
 class GetOwnerLeasesUseCase {
   final LeaseRepository repository;
 
@@ -63,7 +59,6 @@ class GetOwnerLeasesUseCase {
   }
 }
 
-/// Получить pending договоры владельца (требуют подтверждения)
 class GetPendingLeasesUseCase {
   final LeaseRepository repository;
 
@@ -74,7 +69,6 @@ class GetPendingLeasesUseCase {
   }
 }
 
-/// Получить активный договор по ID собственности
 class GetLeaseByPropertyIdUseCase {
   final LeaseRepository repository;
 
@@ -85,7 +79,6 @@ class GetLeaseByPropertyIdUseCase {
   }
 }
 
-/// Принять договор аренды
 class AcceptLeaseUseCase {
   final LeaseRepository repository;
 
@@ -96,7 +89,6 @@ class AcceptLeaseUseCase {
   }
 }
 
-/// Отклонить договор аренды
 class RejectLeaseUseCase {
   final LeaseRepository repository;
 
@@ -107,7 +99,6 @@ class RejectLeaseUseCase {
   }
 }
 
-/// Завершить договор аренды
 class TerminateLeaseUseCase {
   final LeaseRepository repository;
 

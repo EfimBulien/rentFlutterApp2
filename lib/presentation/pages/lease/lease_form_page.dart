@@ -9,7 +9,7 @@ import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_state.dart'
 class LeaseFormPage extends StatefulWidget {
   final PropertyEntity property;
 
-  const LeaseFormPage({Key? key, required this.property}) : super(key: key);
+  const LeaseFormPage({super.key, required this.property});
 
   @override
   State<LeaseFormPage> createState() => _LeaseFormPageState();

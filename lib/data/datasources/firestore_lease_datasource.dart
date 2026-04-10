@@ -3,37 +3,27 @@ import 'package:flutter_final_app/data/models/lease_model.dart';
 import 'package:flutter_final_app/core/errors/exceptions.dart';
 
 abstract class FirestoreLeaseDataSource {
-  /// Создать новый договор аренды
   Future<LeaseModel> createLease(LeaseModel lease);
 
-  /// Получить договор по ID
   Future<LeaseModel> getLeaseById(String leaseId);
 
-  /// Получить все договоры аренданта
   Future<List<LeaseModel>> getLeasesByTenantId(String tenantId);
 
-  /// Получить все договоры владельца (все статусы)
   Future<List<LeaseModel>> getLeasesByOwnerId(String ownerId);
 
-  /// Получить pending договоры владельца (требуют подтверждения)
   Future<List<LeaseModel>> getPendingLeasesByOwnerId(String ownerId);
 
-  /// Получить договор по ID собственности с определенным статусом
   Future<LeaseModel?> getLeaseByPropertyId(String propertyId);
 
-  /// Получить договоры по ID собственности с определенным статусом
   Future<List<LeaseModel>?> getLeaseByPropertyIdWithStatus(
     String propertyId,
     String status,
   );
 
-  /// Обновить договор
   Future<void> updateLease(LeaseModel lease);
 
-  /// Изменить статус договора
   Future<void> updateLeaseStatus(String leaseId, String newStatus);
 
-  /// Завершить договор (изменить статус на terminated)
   Future<void> terminateLease(String leaseId);
 }
 

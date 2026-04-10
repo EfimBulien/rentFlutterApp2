@@ -8,13 +8,13 @@ class PropertyImage extends StatelessWidget {
   final BorderRadius? borderRadius;
 
   const PropertyImage({
-    Key? key,
+    super.key,
     required this.propertyType,
     this.height,
     this.width,
     this.fit = BoxFit.cover,
     this.borderRadius,
-  }) : super(key: key);
+  });
 
   String _getPropertyImage() {
     switch (propertyType) {

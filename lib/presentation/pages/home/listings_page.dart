@@ -8,7 +8,7 @@ import 'package:flutter_final_app/presentation/bloc/property_bloc/property_event
 import 'package:flutter_final_app/presentation/bloc/property_bloc/property_state.dart';
 
 class ListingsPage extends StatefulWidget {
-  const ListingsPage({Key? key}) : super(key: key);
+  const ListingsPage({super.key});
 
   @override
   State<ListingsPage> createState() => _ListingsPageState();
@@ -34,7 +34,6 @@ class _ListingsPageState extends State<ListingsPage> {
   Widget build(BuildContext context) {
     return BlocListener<PropertyBloc, PropertyState>(
       listener: (context, state) {
-        // Перезагружаем список после создания или редактирования
         if (state is PropertyCreatedState ||
             state is PropertyUpdatedState ||
             state is PropertyDeletedState) {
@@ -60,7 +59,6 @@ class _ListingsPageState extends State<ListingsPage> {
                     ),
                     const SizedBox(height: 24),
 
-                    // Кнопка добавления объявления
                     SizedBox(
                       width: double.infinity,
                       height: 48,

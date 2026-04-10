@@ -5,13 +5,12 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_event.dart';
 import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_state.dart';
-import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_pdf_bloc.dart';
-import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_pdf_event.dart';
-import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_pdf_state.dart';
+import 'package:flutter_final_app/presentation/bloc/lease_pdf_bloc/lease_pdf_bloc.dart';
+import 'package:flutter_final_app/presentation/bloc/lease_pdf_bloc/lease_pdf_event.dart';
+import 'package:flutter_final_app/presentation/bloc/lease_pdf_bloc/lease_pdf_state.dart';
 
-/// Страница договоров пользователя (как владелец)
 class OwnerLeasesPage extends StatefulWidget {
-  const OwnerLeasesPage({Key? key}) : super(key: key);
+  const OwnerLeasesPage({super.key});
 
   @override
   State<OwnerLeasesPage> createState() => _OwnerLeasesPageState();
@@ -34,7 +33,6 @@ class _OwnerLeasesPageState extends State<OwnerLeasesPage> {
         if (state is LeaseAcceptedState ||
             state is LeaseRejectedState ||
             state is LeaseTerminatedState) {
-          // Перезагружаем список после изменения статуса договора
           Future.delayed(const Duration(milliseconds: 500), () {
             final userId = FirebaseAuth.instance.currentUser?.uid;
             if (userId != null && mounted) {

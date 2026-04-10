@@ -6,10 +6,8 @@ import 'package:flutter_final_app/presentation/bloc/favorites_bloc/favorites_sta
 import 'package:flutter_final_app/presentation/widgets/property_image.dart';
 import 'package:flutter_final_app/presentation/pages/property/property_detail_page.dart';
 
-/// Страница избранных объявлений
-/// Использует отдельный FavoritesBloc для управления состоянием
 class FavoritesPage extends StatefulWidget {
-  const FavoritesPage({Key? key}) : super(key: key);
+  const FavoritesPage({super.key});
 
   @override
   State<FavoritesPage> createState() => _FavoritesPageState();

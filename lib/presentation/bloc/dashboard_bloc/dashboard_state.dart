@@ -19,8 +19,8 @@ class DashboardLoadingState extends DashboardState {
 class DashboardPropertiesLoadedState extends DashboardState {
   final List<PropertyEntity> properties;
   final Map<String, bool> favoriteStatus;
-  final String? favoriteActionPropertyId; // Для триггера уведомления
-  final bool addedToFavorites; // true = добавлено, false = удалено
+  final String? favoriteActionPropertyId;
+  final bool addedToFavorites;
 
   const DashboardPropertiesLoadedState(
     this.properties, [
@@ -30,7 +30,12 @@ class DashboardPropertiesLoadedState extends DashboardState {
   ]);
 
   @override
-  List<Object?> get props => [properties, favoriteStatus, favoriteActionPropertyId, addedToFavorites];
+  List<Object?> get props => [
+    properties,
+    favoriteStatus,
+    favoriteActionPropertyId,
+    addedToFavorites
+  ];
 
   DashboardPropertiesLoadedState copyWith({
     List<PropertyEntity>? properties,

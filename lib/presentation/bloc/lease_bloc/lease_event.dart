@@ -7,7 +7,6 @@ abstract class LeaseEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-/// Создать новый договор аренды
 class CreateLeaseEvent extends LeaseEvent {
   final String propertyId;
   final String tenantId;
@@ -39,7 +38,6 @@ class CreateLeaseEvent extends LeaseEvent {
   ];
 }
 
-/// Получить договор по ID
 class GetLeaseEvent extends LeaseEvent {
   final String leaseId;
 
@@ -49,7 +47,6 @@ class GetLeaseEvent extends LeaseEvent {
   List<Object?> get props => [leaseId];
 }
 
-/// Получить договоры аренданта
 class GetTenantLeasesEvent extends LeaseEvent {
   final String tenantId;
 
@@ -59,7 +56,6 @@ class GetTenantLeasesEvent extends LeaseEvent {
   List<Object?> get props => [tenantId];
 }
 
-/// Получить договоры владельца
 class GetOwnerLeasesEvent extends LeaseEvent {
   final String ownerId;
 
@@ -69,7 +65,6 @@ class GetOwnerLeasesEvent extends LeaseEvent {
   List<Object?> get props => [ownerId];
 }
 
-/// Получить pending договоры владельца (требуют подтверждения)
 class GetPendingLeasesEvent extends LeaseEvent {
   final String ownerId;
 
@@ -79,7 +74,6 @@ class GetPendingLeasesEvent extends LeaseEvent {
   List<Object?> get props => [ownerId];
 }
 
-/// Принять договор аренды
 class AcceptLeaseEvent extends LeaseEvent {
   final String leaseId;
 
@@ -89,7 +83,6 @@ class AcceptLeaseEvent extends LeaseEvent {
   List<Object?> get props => [leaseId];
 }
 
-/// Отклонить договор аренды
 class RejectLeaseEvent extends LeaseEvent {
   final String leaseId;
 
@@ -99,7 +92,6 @@ class RejectLeaseEvent extends LeaseEvent {
   List<Object?> get props => [leaseId];
 }
 
-/// Завершить договор аренды
 class TerminateLeaseEvent extends LeaseEvent {
   final String leaseId;
 

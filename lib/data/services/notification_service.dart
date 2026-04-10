@@ -45,7 +45,7 @@ class NotificationService {
       id: 1001,
       title: 'Договор создан',
       body:
-          'Договор аренды "$propertyTitle" создан и отправлен на рассмотрение.\n'
+          'Договор аренды "$propertyTitle" создан и отправлен на рассмотрение.'
           'Период: $startDate — $endDate',
     );
   }

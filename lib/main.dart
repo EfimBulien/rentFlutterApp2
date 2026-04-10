@@ -24,7 +24,7 @@ import 'package:flutter_final_app/presentation/bloc/dashboard_bloc/dashboard_blo
 import 'package:flutter_final_app/presentation/bloc/listings_bloc/listings_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/favorites_bloc/favorites_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_bloc.dart';
-import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_pdf_bloc.dart';
+import 'package:flutter_final_app/presentation/bloc/lease_pdf_bloc/lease_pdf_bloc.dart';
 import 'package:flutter_final_app/data/services/notification_service.dart';
 
 void main() async {
@@ -34,7 +34,6 @@ void main() async {
 
   setupServiceLocator();
 
-  // Инициализируем сервис уведомлений
   await getIt<NotificationService>().init();
 
   runApp(const MyApp());
@@ -59,7 +58,7 @@ class MyApp extends StatelessWidget {
             updateProfileUseCase: getIt<UpdateProfileUseCase>(),
           )..add(const GetCurrentUserEvent()),
         ),
-        // Property BLoC - для AddPropertyPage
+
         BlocProvider(
           create: (_) => PropertyBloc(
             createPropertyUseCase: getIt<CreatePropertyUseCase>(),
@@ -74,15 +73,15 @@ class MyApp extends StatelessWidget {
             isFavoriteUseCase: getIt<IsFavoriteUseCase>(),
           ),
         ),
-        // Dashboard BLoC - для страницы всех объявлений
+
         BlocProvider(create: (_) => getIt<DashboardBloc>()),
-        // Listings BLoC - для страницы объявлений пользователя
+
         BlocProvider(create: (_) => getIt<ListingsBloc>()),
-        // Favorites BLoC - для страницы избранного
+
         BlocProvider(create: (_) => getIt<FavoritesBloc>()),
-        // Lease BLoC - для оформления договоров аренды
+
         BlocProvider(create: (_) => getIt<LeaseBloc>()),
-        // Lease PDF BLoC - для генерации PDF договоров
+
         BlocProvider(create: (_) => getIt<LeasePdfBloc>()),
       ],
       child: BlocBuilder<ThemeBloc, ThemeState>(
@@ -92,6 +91,7 @@ class MyApp extends StatelessWidget {
               final isAuthenticated = authState is AuthenticatedState;
 
               return MaterialApp(
+                /// TODO Можно взять из констант
                 title: 'RealEstate',
                 theme: AppTheme.lightTheme,
                 darkTheme: AppTheme.darkTheme,

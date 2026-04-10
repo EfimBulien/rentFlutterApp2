@@ -31,11 +31,9 @@ class LeaseRepositoryImpl implements LeaseRepository {
     try {
       final now = DateTime.now();
 
-      // Получаем displayName арендатора (текущий пользователь)
       final user = FirebaseAuth.instance.currentUser;
       final tenantDisplayName = user?.displayName ?? user?.email ?? 'Арендатор';
 
-      // Получаем ownerName из документа недвижимости
       String ownerDisplayName = 'Арендодатель';
       try {
         final propertyDoc = await FirebaseFirestore.instance
@@ -47,12 +45,11 @@ class LeaseRepositoryImpl implements LeaseRepository {
                              'Арендодатель';
         }
       } catch (e) {
-        // Если не получилось, оставляем fallback
+        /// TODO Добавить обработку ошибок
       }
 
-      // Договор создается с статусом "pending" (ожидание подтверждения)
       final lease = LeaseModel(
-        id: '', // Будет сгенерирован Firestore
+        id: '',
         propertyId: propertyId,
         tenantId: tenantId,
         ownerId: ownerId,
@@ -61,7 +58,7 @@ class LeaseRepositoryImpl implements LeaseRepository {
         startDate: startDate,
         endDate: endDate,
         totalPrice: totalPrice,
-        status: 'pending', // Ожидание подтверждения от owner
+        status: 'pending',
         notes: notes,
         createdAt: now,
         updatedAt: null,
@@ -149,16 +146,12 @@ class LeaseRepositoryImpl implements LeaseRepository {
   @override
   Future<Either<Failure, void>> acceptLease(String leaseId) async {
     try {
-      // Получаем договор
       final lease = await leaseDataSource.getLeaseById(leaseId);
 
-      // Проверяем, нет ли других принятых договоров с пересекающимися датами
       final existingLeases = await leaseDataSource
           .getLeaseByPropertyIdWithStatus(lease.propertyId, 'accepted');
 
-      // Проверяем пересечение дат
       for (final existingLease in existingLeases ?? []) {
-        // Если даты пересекаются, отклоняем
         if ((lease.startDate.isBefore(existingLease.endDate) ||
                 lease.startDate.isAtSameMomentAs(existingLease.endDate)) &&
             (lease.endDate.isAfter(existingLease.startDate) ||
@@ -169,10 +162,8 @@ class LeaseRepositoryImpl implements LeaseRepository {
         }
       }
 
-      // Изменяем статус на 'accepted'
       await leaseDataSource.updateLeaseStatus(leaseId, 'accepted');
 
-      // Деактивируем объявление
       await propertyDataSource.updatePropertyFields(lease.propertyId, {
         'isActive': false,
       });
@@ -188,7 +179,6 @@ class LeaseRepositoryImpl implements LeaseRepository {
   @override
   Future<Either<Failure, void>> rejectLease(String leaseId) async {
     try {
-      // Изменяем статус на 'rejected'
       await leaseDataSource.updateLeaseStatus(leaseId, 'rejected');
       return const Right(null);
     } on ServerException catch (e) {
@@ -201,13 +191,10 @@ class LeaseRepositoryImpl implements LeaseRepository {
   @override
   Future<Either<Failure, void>> terminateLease(String leaseId) async {
     try {
-      // Получаем договор для получения propertyId
       final lease = await leaseDataSource.getLeaseById(leaseId);
 
-      // Меняем статус на 'terminated'
       await leaseDataSource.updateLeaseStatus(leaseId, 'terminated');
 
-      // Активируем объявление снова (если оно был принят и деактивирован)
       if (lease.status == 'accepted') {
         await propertyDataSource.updatePropertyFields(lease.propertyId, {
           'isActive': true,

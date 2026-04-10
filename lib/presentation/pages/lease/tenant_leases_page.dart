@@ -5,13 +5,12 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_event.dart';
 import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_state.dart';
-import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_pdf_bloc.dart';
-import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_pdf_event.dart';
-import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_pdf_state.dart';
+import 'package:flutter_final_app/presentation/bloc/lease_pdf_bloc/lease_pdf_bloc.dart';
+import 'package:flutter_final_app/presentation/bloc/lease_pdf_bloc/lease_pdf_event.dart';
+import 'package:flutter_final_app/presentation/bloc/lease_pdf_bloc/lease_pdf_state.dart';
 
-/// Страница договоров пользователя (как арендатор)
 class TenantLeasesPage extends StatefulWidget {
-  const TenantLeasesPage({Key? key}) : super(key: key);
+  const TenantLeasesPage({super.key});
 
   @override
   State<TenantLeasesPage> createState() => _TenantLeasesPageState();
@@ -32,7 +31,6 @@ class _TenantLeasesPageState extends State<TenantLeasesPage> {
     return BlocListener<LeaseBloc, LeaseState>(
       listener: (context, state) {
         if (state is LeaseTerminatedState) {
-          // Перезагружаем список после завершения договора
           final userId = FirebaseAuth.instance.currentUser?.uid;
           if (userId != null) {
             context.read<LeaseBloc>().add(GetTenantLeasesEvent(userId));
@@ -179,7 +177,7 @@ class _TenantLeasesPageState extends State<TenantLeasesPage> {
                                 _LeaseInfoColumn(
                                   label: 'Общая сумма',
                                   value:
-                                      '${lease.totalPrice.toStringAsFixed(0)} ₽',
+                                      '${lease.totalPrice.toStringAsFixed(0)}₽',
                                 ),
                               ],
                             ),
@@ -391,7 +389,6 @@ class _TenantLeasesPageState extends State<TenantLeasesPage> {
     }
   }
 
-  /// Загружает название объявления из Firestore
   Future<String> _getPropertyTitle(String propertyId) async {
     try {
       final doc = await FirebaseFirestore.instance

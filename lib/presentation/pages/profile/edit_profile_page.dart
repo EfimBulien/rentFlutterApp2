@@ -8,7 +8,7 @@ import 'package:flutter_final_app/presentation/widgets/custom_text_field.dart';
 import 'package:flutter_final_app/config/app_router.dart';
 
 class EditProfilePage extends StatefulWidget {
-  const EditProfilePage({Key? key}) : super(key: key);
+  const EditProfilePage({super.key});
 
   @override
   State<EditProfilePage> createState() => _EditProfilePageState();
@@ -90,7 +90,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Аватар
                     Center(
                       child: CircleAvatar(
                         radius: 48,
@@ -109,16 +108,12 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     ),
 
                     const SizedBox(height: 32),
-
-                    // Основная информация
                     Text(
                       'Основная информация',
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
 
                     const SizedBox(height: 16),
-
-                    // Email (только для чтения)
                     CustomTextField(
                       controller: TextEditingController(text: user.email),
                       label: 'Email',
@@ -128,8 +123,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     ),
 
                     const SizedBox(height: 24),
-
-                    // Имя (редактируемое)
                     CustomTextField(
                       controller: _nameController,
                       label: 'Полное имя',
@@ -139,8 +132,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     ),
 
                     const SizedBox(height: 32),
-
-                    // Статус email
                     Card(
                       child: Padding(
                         padding: const EdgeInsets.all(16),
@@ -155,6 +146,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                   : Colors.red,
                               size: 32,
                             ),
+
                             const SizedBox(width: 16),
                             Expanded(
                               child: Column(
@@ -166,6 +158,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                       context,
                                     ).textTheme.bodySmall,
                                   ),
+
                                   const SizedBox(height: 4),
                                   Text(
                                     user.emailVerified
@@ -184,8 +177,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     ),
 
                     const SizedBox(height: 32),
-
-                    // Кнопки действий
                     SizedBox(
                       width: double.infinity,
                       height: 48,
@@ -206,7 +197,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     ),
 
                     const SizedBox(height: 12),
-
                     SizedBox(
                       width: double.infinity,
                       height: 48,
@@ -219,8 +209,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     ),
 
                     const SizedBox(height: 24),
-
-                    // Информация
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
@@ -282,10 +270,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
         return;
       }
 
-      // Dispatch UpdateProfileEvent
       context.read<AuthBloc>().add(UpdateProfileEvent(displayName: newName));
 
-      // Listen for state changes to show success/error
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(const SnackBar(content: Text('Сохранение изменений...')));

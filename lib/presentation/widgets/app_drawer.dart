@@ -14,10 +14,10 @@ class AppDrawer extends StatelessWidget {
   final Function(int) onNavigate;
 
   const AppDrawer({
-    Key? key,
+    super.key,
     required this.currentIndex,
     required this.onNavigate,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +33,6 @@ class AppDrawer extends StatelessWidget {
           return ListView(
             padding: EdgeInsets.zero,
             children: [
-              // Header с информацией пользователя
               DrawerHeader(
                 decoration: BoxDecoration(
                   color: Theme.of(context).colorScheme.primary,
@@ -77,7 +76,6 @@ class AppDrawer extends StatelessWidget {
                 ),
               ),
 
-              // Главная вкладка
               _DrawerTile(
                 icon: Icons.home_outlined,
                 title: 'Главная',
@@ -88,7 +86,6 @@ class AppDrawer extends StatelessWidget {
                 },
               ),
 
-              // Мои объявления
               _DrawerTile(
                 icon: Icons.apartment_outlined,
                 title: 'Мои объявления',
@@ -99,7 +96,6 @@ class AppDrawer extends StatelessWidget {
                 },
               ),
 
-              // Мои аренды (как арендатор)
               _DrawerTile(
                 icon: Icons.assignment_outlined,
                 title: 'Мои аренды',
@@ -114,7 +110,6 @@ class AppDrawer extends StatelessWidget {
                 },
               ),
 
-              // Договоры моих объявлений (как владелец)
               _DrawerTile(
                 icon: Icons.description_outlined,
                 title: 'Договоры объявлений',
@@ -129,7 +124,6 @@ class AppDrawer extends StatelessWidget {
                 },
               ),
 
-              // Избранное
               _DrawerTile(
                 icon: Icons.favorite_outline,
                 title: 'Избранное',
@@ -140,7 +134,6 @@ class AppDrawer extends StatelessWidget {
                 },
               ),
 
-              // Профиль
               _DrawerTile(
                 icon: Icons.person_outline,
                 title: 'Профиль',
@@ -151,7 +144,6 @@ class AppDrawer extends StatelessWidget {
                 },
               ),
 
-              // Тема
               BlocBuilder<ThemeBloc, ThemeState>(
                 builder: (context, themeState) {
                   return _DrawerTile(
@@ -168,7 +160,6 @@ class AppDrawer extends StatelessWidget {
                 },
               ),
 
-              // Выход
               _DrawerTile(
                 icon: Icons.logout_outlined,
                 title: 'Выход',
@@ -181,8 +172,6 @@ class AppDrawer extends StatelessWidget {
               ),
 
               const SizedBox(height: 24),
-
-              // Версия приложения в конце
               Center(
                 child: Text(
                   'RealEstate v1.0.0',
@@ -206,14 +195,13 @@ class _DrawerTile extends StatelessWidget {
   final Color? titleColor;
 
   const _DrawerTile({
-    Key? key,
     required this.icon,
     required this.title,
     this.isSelected = false,
     required this.onTap,
     this.iconColor,
     this.titleColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

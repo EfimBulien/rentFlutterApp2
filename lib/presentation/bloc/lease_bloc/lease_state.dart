@@ -8,17 +8,14 @@ abstract class LeaseState extends Equatable {
   List<Object?> get props => [];
 }
 
-/// Начальное состояние
 class LeaseInitial extends LeaseState {
   const LeaseInitial();
 }
 
-/// Загрузка
 class LeaseLoadingState extends LeaseState {
   const LeaseLoadingState();
 }
 
-/// Договор создан успешно
 class LeaseCreatedState extends LeaseState {
   final LeaseEntity lease;
 
@@ -28,7 +25,6 @@ class LeaseCreatedState extends LeaseState {
   List<Object?> get props => [lease];
 }
 
-/// Договоры загружены
 class LeasesLoadedState extends LeaseState {
   final List<LeaseEntity> leases;
 
@@ -38,7 +34,6 @@ class LeasesLoadedState extends LeaseState {
   List<Object?> get props => [leases];
 }
 
-/// Договор загружен
 class LeaseLoadedState extends LeaseState {
   final LeaseEntity lease;
 
@@ -48,7 +43,6 @@ class LeaseLoadedState extends LeaseState {
   List<Object?> get props => [lease];
 }
 
-/// Договор принят
 class LeaseAcceptedState extends LeaseState {
   final String leaseId;
 
@@ -58,7 +52,6 @@ class LeaseAcceptedState extends LeaseState {
   List<Object?> get props => [leaseId];
 }
 
-/// Договор отклонен
 class LeaseRejectedState extends LeaseState {
   final String leaseId;
 
@@ -68,7 +61,6 @@ class LeaseRejectedState extends LeaseState {
   List<Object?> get props => [leaseId];
 }
 
-/// Договор завершен
 class LeaseTerminatedState extends LeaseState {
   final String leaseId;
 
@@ -78,7 +70,6 @@ class LeaseTerminatedState extends LeaseState {
   List<Object?> get props => [leaseId];
 }
 
-/// Ошибка
 class LeaseErrorState extends LeaseState {
   final String message;
 
@@ -88,7 +79,6 @@ class LeaseErrorState extends LeaseState {
   List<Object?> get props => [message];
 }
 
-/// Нет договоров
 class LeaseEmptyState extends LeaseState {
   const LeaseEmptyState();
 }

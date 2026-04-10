@@ -1,6 +1,5 @@
 import 'package:flutter_final_app/domain/entities/lease_entity.dart';
 
-/// Модель договора аренды для работы с Firestore
 class LeaseModel extends LeaseEntity {
   const LeaseModel({
     required String id,
@@ -32,7 +31,6 @@ class LeaseModel extends LeaseEntity {
          updatedAt: updatedAt,
        );
 
-  /// Конвертируем Firestore документ в модель
   factory LeaseModel.fromFirestore(Map<String, dynamic> data, String id) {
     return LeaseModel(
       id: id,
@@ -53,7 +51,6 @@ class LeaseModel extends LeaseEntity {
     );
   }
 
-  /// Конвертируем модель в Firestore документ
   Map<String, dynamic> toFirestore() {
     return {
       'propertyId': propertyId,

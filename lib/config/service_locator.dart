@@ -27,7 +27,7 @@ import 'package:flutter_final_app/presentation/bloc/dashboard_bloc/dashboard_blo
 import 'package:flutter_final_app/presentation/bloc/listings_bloc/listings_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/favorites_bloc/favorites_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_bloc.dart';
-import 'package:flutter_final_app/presentation/bloc/lease_bloc/lease_pdf_bloc.dart';
+import 'package:flutter_final_app/presentation/bloc/lease_pdf_bloc/lease_pdf_bloc.dart';
 import 'package:flutter_final_app/data/services/notification_service.dart';
 
 final getIt = GetIt.instance;

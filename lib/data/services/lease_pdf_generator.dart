@@ -5,8 +5,6 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:flutter_final_app/domain/entities/lease_entity.dart';
 
-/// Сервис для генерации PDF договоров аренды с поддержкой кириллицы
-/// Самостоятельно загружает все данные из Firestore
 class LeasePdfGenerator {
   pw.Font? _regularFont;
   pw.Font? _boldFont;
@@ -35,12 +33,10 @@ class LeasePdfGenerator {
     }
   }
 
-  /// Безопасное получение строки из map
   String _getString(Map<String, dynamic> data, String key, {String defaultValue = 'Не указано'}) {
     return (data[key] as String?) ?? defaultValue;
   }
 
-  /// Безопасное получение числа из map
   double _getDouble(Map<String, dynamic> data, String key, {double defaultValue = 0.0}) {
     final value = data[key];
     if (value == null) return defaultValue;
@@ -48,7 +44,6 @@ class LeasePdfGenerator {
     return defaultValue;
   }
 
-  /// Безопасное получение целого числа из map
   int _getInt(Map<String, dynamic> data, String key, {int defaultValue = 0}) {
     final value = data[key];
     if (value == null) return defaultValue;
@@ -61,9 +56,6 @@ class LeasePdfGenerator {
   }) async {
     await _loadFonts();
 
-    // Используем имена из lease entity
-    // tenantDisplayName — всегда есть (сохраняется при создании договора)
-    // ownerDisplayName — берётся из ownerName документа property при создании договора
     final tenantName = (lease.tenantDisplayName != null && 
                         lease.tenantDisplayName!.isNotEmpty &&
                         lease.tenantDisplayName != 'Арендатор')
@@ -76,7 +68,6 @@ class LeasePdfGenerator {
         ? lease.ownerDisplayName!
         : 'Не указано';
 
-    // Загружаем данные объекта недвижимости
     final propertyData = await _getPropertyData(lease.propertyId);
 
     final title = _getString(propertyData, 'title', defaultValue: 'Объект');

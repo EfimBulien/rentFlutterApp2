@@ -13,15 +13,12 @@ class LeasePdfRepositoryImpl implements LeasePdfRepository {
   @override
   Future<Either<Failure, Unit>> generateAndSaveLeasePdf(LeasePdfData data) async {
     try {
-      // Генерируем PDF (сервис сам загружает данные из Firestore)
       final pdfBytes = await pdfGenerator.generateLeasePdf(
         lease: data.lease,
       );
 
-      // Создаём имя файла
       final fileName = 'lease_${data.lease.id}_${DateTime.now().millisecondsSinceEpoch}.pdf';
 
-      // Открываем диалог печати/сохранения
       await Printing.layoutPdf(
         onLayout: (format) async => pdfBytes,
         name: fileName,

@@ -59,7 +59,6 @@ class LeaseBloc extends Bloc<LeaseEvent, LeaseState> {
         },
         (lease) async {
           emit(LeaseCreatedState(lease));
-          // Загружаем название недвижимости для уведомления
           String propertyTitle = 'Объект';
           try {
             final propertyDoc = await FirebaseFirestore.instance
@@ -67,10 +66,11 @@ class LeaseBloc extends Bloc<LeaseEvent, LeaseState> {
                 .doc(event.propertyId)
                 .get();
             if (propertyDoc.exists && propertyDoc.data() != null) {
-              propertyTitle = propertyDoc.data()!['title'] as String? ?? 'Объект';
+              propertyTitle = propertyDoc.data()!['title'] as String?
+                  ?? 'Объект';
             }
           } catch (e) {
-            // Оставляем fallback
+            /// TODO Добавить обработку ошибок
           }
           
           // Показываем уведомление арендатору
@@ -196,7 +196,6 @@ class LeaseBloc extends Bloc<LeaseEvent, LeaseState> {
         },
         (_) async {
           emit(LeaseAcceptedState(event.leaseId));
-          // Загружаем данные договора и недвижимости для уведомления
           final leaseResult = await getLeaseByIdUseCase(event.leaseId);
           leaseResult.fold(
             (_) {},
@@ -210,7 +209,9 @@ class LeaseBloc extends Bloc<LeaseEvent, LeaseState> {
                 if (propertyDoc.exists && propertyDoc.data() != null) {
                   propertyTitle = propertyDoc.data()!['title'] as String? ?? 'Объект';
                 }
-              } catch (e) {}
+              } catch (e) {
+                /// TODO Добавить обработку ошибок
+              }
               
               await notificationService.showLeaseAccepted(
                 propertyTitle: propertyTitle,
@@ -238,7 +239,6 @@ class LeaseBloc extends Bloc<LeaseEvent, LeaseState> {
         },
         (_) async {
           emit(LeaseRejectedState(event.leaseId));
-          // Загружаем данные договора и недвижимости для уведомления
           final leaseResult = await getLeaseByIdUseCase(event.leaseId);
           leaseResult.fold(
             (_) {},
@@ -250,9 +250,12 @@ class LeaseBloc extends Bloc<LeaseEvent, LeaseState> {
                     .doc(lease.propertyId)
                     .get();
                 if (propertyDoc.exists && propertyDoc.data() != null) {
-                  propertyTitle = propertyDoc.data()!['title'] as String? ?? 'Объект';
+                  propertyTitle = propertyDoc.data()!['title'] as String?
+                      ?? 'Объект';
                 }
-              } catch (e) {}
+              } catch (e) {
+                /// TODO Добавить обработку ошибок
+              }
               
               await notificationService.showLeaseRejected(
                 propertyTitle: propertyTitle,
@@ -280,7 +283,6 @@ class LeaseBloc extends Bloc<LeaseEvent, LeaseState> {
         },
         (_) async {
           emit(LeaseTerminatedState(event.leaseId));
-          // Загружаем данные договора и недвижимости для уведомления
           final leaseResult = await getLeaseByIdUseCase(event.leaseId);
           leaseResult.fold(
             (_) {},
@@ -292,9 +294,12 @@ class LeaseBloc extends Bloc<LeaseEvent, LeaseState> {
                     .doc(lease.propertyId)
                     .get();
                 if (propertyDoc.exists && propertyDoc.data() != null) {
-                  propertyTitle = propertyDoc.data()!['title'] as String? ?? 'Объект';
+                  propertyTitle = propertyDoc.data()!['title'] as String?
+                      ?? 'Объект';
                 }
-              } catch (e) {}
+              } catch (e) {
+                /// TODO Добавить обработку ошибок
+              }
               
               await notificationService.showLeaseTerminated(
                 propertyTitle: propertyTitle,

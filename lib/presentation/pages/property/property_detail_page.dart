@@ -8,8 +8,7 @@ import 'package:flutter_final_app/presentation/widgets/property_image.dart';
 class PropertyDetailPage extends StatelessWidget {
   final PropertyEntity property;
 
-  const PropertyDetailPage({Key? key, required this.property})
-      : super(key: key);
+  const PropertyDetailPage({super.key, required this.property});
 
   String _getPropertyTypeLabel() {
     switch (property.propertyType) {

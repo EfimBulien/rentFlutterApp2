@@ -65,8 +65,7 @@ class PropertyRepositoryImpl implements PropertyRepository {
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.message));
     } catch (e) {
-      print('Ошибка в getPropertiesByUserId: $e');
-      return Left(ServerFailure(message: 'Неизвестная ошибка: $e'));
+      return Left(ServerFailure(message: 'Ошибка получения пользователя: $e'));
     }
   }
 

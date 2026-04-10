@@ -10,7 +10,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
   final RemoveFromFavoritesUseCase removeFromFavoritesUseCase;
   final IsFavoriteUseCase isFavoriteUseCase;
 
-  Map<String, bool> _favoriteStatus = {};
+  final Map<String, bool> _favoriteStatus = {};
 
   DashboardBloc({
     required this.getAllPropertiesUseCase,
@@ -175,7 +175,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
         });
       }
     } catch (e) {
-      print('Ошибка при загрузке статуса избранного: $e');
+      /// TODO Добавить обработку ошибок
     }
   }
 }

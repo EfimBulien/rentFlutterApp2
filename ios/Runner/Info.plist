@@ -45,5 +45,11 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>YandexMapKitAPIKey</key>
+	<string>6d578276-6a58-4604-b133-ac60d845e327</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Это приложение использует геолокацию для определения вашего местоположения на карте</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>Это приложение использует геолокацию для определения вашего местоположения на карте</string>
 </dict>
 </plist>

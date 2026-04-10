@@ -4,9 +4,10 @@ import 'package:flutter_final_app/config/app_router.dart';
 import 'package:flutter_final_app/presentation/bloc/listings_bloc/listings_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/listings_bloc/listings_event.dart';
 import 'package:flutter_final_app/presentation/bloc/listings_bloc/listings_state.dart';
+import 'package:flutter_final_app/presentation/widgets/property_image.dart';
 
 class ListingsPage extends StatefulWidget {
-  const ListingsPage({Key? key}) : super(key: key);
+  const ListingsPage({super.key});
 
   @override
   State<ListingsPage> createState() => _ListingsPageState();
@@ -51,7 +52,6 @@ class _ListingsPageState extends State<ListingsPage> {
 
             BlocListener<ListingsBloc, ListingsState>(
               listener: (context, state) {
-                // Показываем уведомление об удалении
                 if (state is PropertyDeletedState) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text('Объявление удалено')),
@@ -213,29 +213,20 @@ class _UserPropertyCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Плейсхолдер - фото добавим позже
-          Container(
+          SizedBox(
             height: 200,
             width: double.infinity,
-            decoration: BoxDecoration(
-              color: Theme.of(
-                context,
-              ).colorScheme.primary.withValues(alpha: 0.1),
+            child: PropertyImage(
+              propertyType: property.propertyType,
+              height: 200,
+              width: double.infinity,
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(12),
                 topRight: Radius.circular(12),
               ),
             ),
-            child: Icon(
-              Icons.apartment,
-              size: 64,
-              color: Theme.of(
-                context,
-              ).colorScheme.primary.withValues(alpha: 0.5),
-            ),
           ),
 
-          // Содержимое
           Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -261,7 +252,6 @@ class _UserPropertyCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
 
-                // Описание
                 Text(
                   property.description,
                   maxLines: 2,
@@ -270,7 +260,6 @@ class _UserPropertyCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
 
-                // Характеристики
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -286,7 +275,6 @@ class _UserPropertyCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
 
-                // Цена и кнопки
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [

@@ -6,16 +6,18 @@ import 'package:flutter_final_app/presentation/bloc/auth_bloc/auth_state.dart';
 import 'package:flutter_final_app/presentation/bloc/theme_bloc/theme_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/theme_bloc/theme_event.dart';
 import 'package:flutter_final_app/presentation/bloc/theme_bloc/theme_state.dart';
+import 'package:flutter_final_app/presentation/pages/lease/tenant_leases_page.dart';
+import 'package:flutter_final_app/presentation/pages/lease/owner_leases_page.dart';
 
 class AppDrawer extends StatelessWidget {
   final int currentIndex;
   final Function(int) onNavigate;
 
   const AppDrawer({
-    Key? key,
+    super.key,
     required this.currentIndex,
     required this.onNavigate,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +33,6 @@ class AppDrawer extends StatelessWidget {
           return ListView(
             padding: EdgeInsets.zero,
             children: [
-              // Header с информацией пользователя
               DrawerHeader(
                 decoration: BoxDecoration(
                   color: Theme.of(context).colorScheme.primary,
@@ -75,7 +76,6 @@ class AppDrawer extends StatelessWidget {
                 ),
               ),
 
-              // Главная вкладка
               _DrawerTile(
                 icon: Icons.home_outlined,
                 title: 'Главная',
@@ -86,7 +86,6 @@ class AppDrawer extends StatelessWidget {
                 },
               ),
 
-              // Мои объявления
               _DrawerTile(
                 icon: Icons.apartment_outlined,
                 title: 'Мои объявления',
@@ -97,7 +96,34 @@ class AppDrawer extends StatelessWidget {
                 },
               ),
 
-              // Избранное
+              _DrawerTile(
+                icon: Icons.assignment_outlined,
+                title: 'Мои аренды',
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const TenantLeasesPage(),
+                    ),
+                  );
+                },
+              ),
+
+              _DrawerTile(
+                icon: Icons.description_outlined,
+                title: 'Договоры объявлений',
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const OwnerLeasesPage(),
+                    ),
+                  );
+                },
+              ),
+
               _DrawerTile(
                 icon: Icons.favorite_outline,
                 title: 'Избранное',
@@ -108,8 +134,6 @@ class AppDrawer extends StatelessWidget {
                 },
               ),
 
-
-              // Профиль
               _DrawerTile(
                 icon: Icons.person_outline,
                 title: 'Профиль',
@@ -120,8 +144,6 @@ class AppDrawer extends StatelessWidget {
                 },
               ),
 
-
-              // Тема
               BlocBuilder<ThemeBloc, ThemeState>(
                 builder: (context, themeState) {
                   return _DrawerTile(
@@ -137,9 +159,7 @@ class AppDrawer extends StatelessWidget {
                   );
                 },
               ),
-              
 
-              // Выход
               _DrawerTile(
                 icon: Icons.logout_outlined,
                 title: 'Выход',
@@ -152,8 +172,6 @@ class AppDrawer extends StatelessWidget {
               ),
 
               const SizedBox(height: 24),
-
-              // Версия приложения в конце
               Center(
                 child: Text(
                   'RealEstate v1.0.0',
@@ -177,14 +195,13 @@ class _DrawerTile extends StatelessWidget {
   final Color? titleColor;
 
   const _DrawerTile({
-    Key? key,
     required this.icon,
     required this.title,
     this.isSelected = false,
     required this.onTap,
     this.iconColor,
     this.titleColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -203,7 +220,9 @@ class _DrawerTile extends StatelessWidget {
         ),
       ),
       selected: isSelected,
-      selectedTileColor: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+      selectedTileColor: Theme.of(context).colorScheme.primary.withValues(
+          alpha: 0.1
+      ),
       onTap: onTap,
     );
   }

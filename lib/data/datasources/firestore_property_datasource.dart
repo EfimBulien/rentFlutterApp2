@@ -4,14 +4,28 @@ import 'package:flutter_final_app/data/models/property_model.dart';
 
 abstract class FirestorePropertyDataSource {
   Future<PropertyModel> createProperty(PropertyModel property);
+
   Future<void> updateProperty(PropertyModel property);
+
+  Future<void> updatePropertyFields(
+    String propertyId,
+    Map<String, dynamic> fields,
+  );
+
   Future<void> deleteProperty(String propertyId);
+
   Future<List<PropertyModel>> getAllProperties();
+
   Future<List<PropertyModel>> getPropertiesByUserId(String userId);
+
   Future<PropertyModel?> getPropertyById(String propertyId);
+
   Future<void> addToFavorites(String userId, String propertyId);
+
   Future<void> removeFromFavorites(String userId, String propertyId);
+
   Future<List<PropertyModel>> getFavorites(String userId);
+
   Future<bool> isFavorite(String userId, String propertyId);
 }
 
@@ -67,6 +81,23 @@ class FirestorePropertyDataSourceImpl implements FirestorePropertyDataSource {
   }
 
   @override
+  Future<void> updatePropertyFields(
+    String propertyId,
+    Map<String, dynamic> fields,
+  ) async {
+    try {
+      await _firebaseFirestore
+          .collection('properties')
+          .doc(propertyId)
+          .update(fields);
+    } on FirebaseException catch (e) {
+      throw ServerException(
+        message: 'Ошибка при обновлении объекта: ${e.message}',
+      );
+    }
+  }
+
+  @override
   Future<void> deleteProperty(String propertyId) async {
     try {
       await _firebaseFirestore
@@ -88,31 +119,24 @@ class FirestorePropertyDataSourceImpl implements FirestorePropertyDataSource {
           .where('isActive', isEqualTo: true)
           .get();
 
-      print('Firestore: Получено ${snapshot.docs.length} всех свойств');
-
       final properties = <PropertyModel>[];
       for (var doc in snapshot.docs) {
         try {
           final model = PropertyModel.fromJson({...doc.data(), 'id': doc.id});
           properties.add(model);
-          print('Успешно спарсен документ: ${doc.id}');
         } catch (e) {
-          print('Ошибка при парсинге документа ${doc.id}: $e');
-          print('Данные документа: ${doc.data()}');
+          /// TODO Добавить обработку ошибок
           rethrow;
         }
       }
 
-      // Сортируем по дате создания (новые первыми)
       properties.sort((a, b) => b.createdAt.compareTo(a.createdAt));
       return properties;
     } on FirebaseException catch (e) {
-      print('FirebaseException в getAllProperties: ${e.message}');
       throw ServerException(
         message: 'Ошибка при получении объектов: ${e.message}',
       );
     } catch (e) {
-      print('Exception в getAllProperties: $e');
       throw ServerException(message: 'Ошибка при получении объектов: $e');
     }
   }
@@ -125,33 +149,24 @@ class FirestorePropertyDataSourceImpl implements FirestorePropertyDataSource {
           .where('ownerId', isEqualTo: userId)
           .get();
 
-      print(
-        'Firestore: Получено ${snapshot.docs.length} документов для userId=$userId',
-      );
-
       final properties = <PropertyModel>[];
       for (var doc in snapshot.docs) {
         try {
           final model = PropertyModel.fromJson({...doc.data(), 'id': doc.id});
           properties.add(model);
-          print('Успешно спарсен документ: ${doc.id}');
         } catch (e) {
-          print('Ошибка при парсинге документа ${doc.id}: $e');
-          print('Данные документа: ${doc.data()}');
+          /// TODO Добавить обработку ошибок
           rethrow;
         }
       }
 
-      // Сортируем по дате создания (новые первыми)
       properties.sort((a, b) => b.createdAt.compareTo(a.createdAt));
       return properties;
     } on FirebaseException catch (e) {
-      print('FirebaseException в getPropertiesByUserId: ${e.message}');
       throw ServerException(
         message: 'Ошибка при получении объектов: ${e.message}',
       );
     } catch (e) {
-      print('Exception в getPropertiesByUserId: $e');
       throw ServerException(message: 'Ошибка при получении объектов: $e');
     }
   }

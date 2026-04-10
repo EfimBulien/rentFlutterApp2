@@ -6,7 +6,7 @@ import 'package:flutter_final_app/presentation/bloc/auth_bloc/auth_event.dart';
 import 'package:flutter_final_app/presentation/bloc/auth_bloc/auth_state.dart';
 
 class ProfilePage extends StatelessWidget {
-  const ProfilePage({Key? key}) : super(key: key);
+  const ProfilePage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +23,6 @@ class ProfilePage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Avatar и основная информация
               Center(
                 child: Column(
                   children: [
@@ -56,8 +55,6 @@ class ProfilePage extends StatelessWidget {
               ),
 
               const SizedBox(height: 32),
-
-              // Информация профиля
               Text(
                 'Основная информация',
                 style: Theme.of(context).textTheme.titleLarge,
@@ -96,8 +93,6 @@ class ProfilePage extends StatelessWidget {
               ),
 
               const SizedBox(height: 24),
-
-              // Действия
               if (!user.emailVerified)
                 SizedBox(
                   width: double.infinity,

@@ -3,41 +3,25 @@ import 'package:flutter_final_app/domain/entities/property_entity.dart';
 
 class PropertyModel extends PropertyEntity {
   const PropertyModel({
-    required String id,
-    required String ownerId,
-    required String ownerName,
-    required String title,
-    required String description,
-    required String address,
-    required double price,
-    required double area,
-    required int rooms,
-    required int bathrooms,
-    required String propertyType,
-    required bool isActive,
-    required DateTime createdAt,
-    required DateTime? updatedAt,
-  }) : super(
-         id: id,
-         ownerId: ownerId,
-         ownerName: ownerName,
-         title: title,
-         description: description,
-         address: address,
-         price: price,
-         area: area,
-         rooms: rooms,
-         bathrooms: bathrooms,
-         propertyType: propertyType,
-         isActive: isActive,
-         createdAt: createdAt,
-         updatedAt: updatedAt,
-       );
+    required super.id,
+    required super.ownerId,
+    required super.ownerName,
+    required super.title,
+    required super.description,
+    required super.address,
+    required super.price,
+    required super.area,
+    required super.rooms,
+    required super.bathrooms,
+    required super.propertyType,
+    required super.isActive,
+    required super.createdAt,
+    required super.updatedAt,
+  });
 
   factory PropertyModel.fromJson(Map<String, dynamic> json) {
     try {
-      // Функция для безопасного преобразования в DateTime
-      DateTime _parseDateTime(dynamic date) {
+      DateTime parseDateTime(dynamic date) {
         if (date is DateTime) {
           return date;
         } else if (date is Timestamp) {
@@ -65,14 +49,13 @@ class PropertyModel extends PropertyEntity {
         bathrooms: (json['bathrooms'] as num?)?.toInt() ?? 0,
         propertyType: json['propertyType'] as String? ?? 'apartment',
         isActive: json['isActive'] as bool? ?? true,
-        createdAt: _parseDateTime(json['createdAt']),
+        createdAt: parseDateTime(json['createdAt']),
         updatedAt: json['updatedAt'] != null
-            ? _parseDateTime(json['updatedAt'])
+            ? parseDateTime(json['updatedAt'])
             : null,
       );
     } catch (e) {
-      print('Ошибка при парсинге PropertyModel: $e');
-      print('JSON данные: $json');
+      /// TODO Добавить обработку ошибок
       rethrow;
     }
   }
@@ -93,7 +76,6 @@ class PropertyModel extends PropertyEntity {
       'isActive': isActive,
       'createdAt': createdAt.toIso8601String(),
     };
-    // Отправляем updatedAt только если он не null
     if (updatedAt != null) {
       json['updatedAt'] = updatedAt!.toIso8601String();
     }

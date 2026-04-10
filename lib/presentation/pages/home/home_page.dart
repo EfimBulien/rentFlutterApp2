@@ -13,7 +13,7 @@ import 'package:flutter_final_app/presentation/widgets/app_drawer.dart';
 
 
 class HomePage extends StatefulWidget {
-  const HomePage({Key? key}) : super(key: key);
+  const HomePage({super.key});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -23,6 +23,7 @@ class _HomePageState extends State<HomePage> {
   int _currentIndex = 0;
 
   late final List<String> _titles = [
+    /// TODO можно ипользовать из констант приложения
     'RealEstate',
     'Мои объявления',
     'Избранное',

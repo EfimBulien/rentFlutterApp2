@@ -3,11 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/favorites_bloc/favorites_bloc.dart';
 import 'package:flutter_final_app/presentation/bloc/favorites_bloc/favorites_event.dart';
 import 'package:flutter_final_app/presentation/bloc/favorites_bloc/favorites_state.dart';
+import 'package:flutter_final_app/presentation/widgets/property_image.dart';
+import 'package:flutter_final_app/presentation/pages/property/property_detail_page.dart';
 
-/// Страница избранных объявлений
-/// Использует отдельный FavoritesBloc для управления состоянием
 class FavoritesPage extends StatefulWidget {
-  const FavoritesPage({Key? key}) : super(key: key);
+  const FavoritesPage({super.key});
 
   @override
   State<FavoritesPage> createState() => _FavoritesPageState();
@@ -64,13 +64,24 @@ class _FavoritesPageState extends State<FavoritesPage> {
                       itemCount: state.favoriteProperties.length,
                       itemBuilder: (context, index) {
                         final property = state.favoriteProperties[index];
-                        return _FavoritePropertyCard(
-                          property: property,
-                          onRemove: () {
-                            context.read<FavoritesBloc>().add(
-                              RemoveFromFavoritesEvent(property.id),
+                        return GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    PropertyDetailPage(property: property),
+                              ),
                             );
                           },
+                          child: _FavoritePropertyCard(
+                            property: property,
+                            onRemove: () {
+                              context.read<FavoritesBloc>().add(
+                                RemoveFromFavoritesEvent(property.id),
+                              );
+                            },
+                          ),
                         );
                       },
                     );
@@ -159,21 +170,14 @@ class _FavoritePropertyCard extends StatelessWidget {
           Container(
             height: 200,
             width: double.infinity,
-            decoration: BoxDecoration(
-              color: Theme.of(
-                context,
-              ).colorScheme.primary.withValues(alpha: 0.1),
+            child: PropertyImage(
+              propertyType: property.propertyType,
+              height: 200,
+              width: double.infinity,
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(12),
                 topRight: Radius.circular(12),
               ),
-            ),
-            child: Icon(
-              Icons.apartment,
-              size: 64,
-              color: Theme.of(
-                context,
-              ).colorScheme.primary.withValues(alpha: 0.5),
             ),
           ),
 
@@ -244,36 +248,35 @@ class _FavoritePropertyCard extends StatelessWidget {
     );
   }
 
-  void _showRemoveConfirmation(BuildContext context, VoidCallback onRemove) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Удалить из избранного?'),
-        content: const Text(
-          'Это объявление будет удалено из вашего списка избранных.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Отмена'),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Theme.of(context).colorScheme.error,
-            ),
-            onPressed: () {
-              Navigator.pop(context);
-              onRemove();
-            },
-            child: const Text('Удалить'),
-          ),
-        ],
-      ),
-    );
-  }
+  // void _showRemoveConfirmation(BuildContext context, VoidCallback onRemove) {
+  //   showDialog(
+  //     context: context,
+  //     builder: (context) => AlertDialog(
+  //       title: const Text('Удалить из избранного?'),
+  //       content: const Text(
+  //         'Это объявление будет удалено из вашего списка избранных.',
+  //       ),
+  //       actions: [
+  //         TextButton(
+  //           onPressed: () => Navigator.pop(context),
+  //           child: const Text('Отмена'),
+  //         ),
+  //         ElevatedButton(
+  //           style: ElevatedButton.styleFrom(
+  //             backgroundColor: Theme.of(context).colorScheme.error,
+  //           ),
+  //           onPressed: () {
+  //             Navigator.pop(context);
+  //             onRemove();
+  //           },
+  //           child: const Text('Удалить'),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
 }
 
-/// Характеристика объявления (комнаты, площадь, лайки)
 class _PropertyFeature extends StatelessWidget {
   final IconData icon;
   final String label;

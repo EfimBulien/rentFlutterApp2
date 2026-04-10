@@ -4,7 +4,7 @@ import 'package:flutter_final_app/presentation/pages/auth/login_page.dart';
 import 'package:flutter_final_app/presentation/pages/auth/register_page.dart';
 import 'package:flutter_final_app/presentation/pages/home/home_page.dart';
 import 'package:flutter_final_app/presentation/pages/profile/edit_profile_page.dart';
-import 'package:flutter_final_app/presentation/pages/property/add_property_page.dart';
+import 'package:flutter_final_app/presentation/pages/property/manage_property_page.dart';
 
 
 class AppRouter {

@@ -11,11 +11,11 @@ class PropertyEntity extends Equatable {
   final double area;
   final int rooms;
   final int bathrooms;
-  final String propertyType; // 'apartment', 'house', 'villa', etc.
+  final String propertyType;
   final bool isActive;
   final DateTime createdAt;
   final DateTime?
-  updatedAt; // null при создании, заполняется при редактировании
+  updatedAt;
 
   const PropertyEntity({
     required this.id,

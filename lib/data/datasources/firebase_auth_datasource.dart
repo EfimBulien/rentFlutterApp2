@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_final_app/core/errors/exceptions.dart';
 import 'package:flutter_final_app/data/models/user_model.dart';
@@ -41,12 +42,24 @@ class FirebaseAuthDataSourceImpl implements FirebaseAuthDataSource {
       );
 
       await userCredential.user!.updateDisplayName(displayName);
+      await userCredential.user!.reload();
+      final updatedUser = _firebaseAuth.currentUser;
+
+      await FirebaseFirestore.instance
+          .collection('users')
+          .doc(userCredential.user!.uid)
+          .set({
+            'displayName': displayName,
+            'email': email,
+            'uid': userCredential.user!.uid,
+            'createdAt': FieldValue.serverTimestamp(),
+          });
 
       return UserModel(
-        uid: userCredential.user!.uid,
-        email: userCredential.user!.email!,
-        displayName: userCredential.user!.displayName,
-        emailVerified: userCredential.user!.emailVerified,
+        uid: updatedUser!.uid,
+        email: updatedUser.email!,
+        displayName: updatedUser.displayName ?? displayName,
+        emailVerified: updatedUser.emailVerified,
       );
     } on FirebaseAuthException catch (e) {
       throw AuthException(message: _handleAuthException(e));
@@ -104,11 +117,14 @@ class FirebaseAuthDataSourceImpl implements FirebaseAuthDataSource {
         throw AuthException(message: 'Пользователь не авторизован');
       }
 
+      await user.reload();
+      final refreshedUser = _firebaseAuth.currentUser;
+
       return UserModel(
-        uid: user.uid,
-        email: user.email!,
-        displayName: user.displayName,
-        emailVerified: user.emailVerified,
+        uid: refreshedUser!.uid,
+        email: refreshedUser.email ?? user.email!,
+        displayName: refreshedUser.displayName ?? user.displayName,
+        emailVerified: refreshedUser.emailVerified,
       );
     } on FirebaseAuthException catch (e) {
       throw AuthException(message: _handleAuthException(e));
@@ -134,6 +150,13 @@ class FirebaseAuthDataSourceImpl implements FirebaseAuthDataSource {
 
       await user.updateDisplayName(displayName);
       await user.reload();
+
+      await FirebaseFirestore.instance
+          .collection('users')
+          .doc(user.uid)
+          .set({
+            'displayName': displayName,
+          }, SetOptions(merge: true));
 
       final updatedUser = _firebaseAuth.currentUser;
       return UserModel(
